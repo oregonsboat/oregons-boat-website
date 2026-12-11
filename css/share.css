@@ -57,3 +57,4 @@
 .sh-submit:disabled { opacity: .6; cursor: default; }
 a.sh-link { text-decoration: none; display: inline-block; }
 .sh-alt { line-height: 1.7; }
+.sh-alt a { white-space: nowrap; }
