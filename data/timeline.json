@@ -1,0 +1,380 @@
+{
+ "title": {
+  "headline": "McKenzie River Drift Boat Historical Timeline",
+  "text": "A record of significant events in McKenzie River drift boat history",
+  "media": {
+   "url": "https://media.oregonsboat.org/timeline/photos/52137710052.jpg",
+   "credit": "",
+   "caption": "",
+   "width": 980,
+   "height": 530
+  }
+ },
+ "events": [
+  {
+   "id": "1880-carey-thomson-sr-homesteads-the-thomson",
+   "start": {
+    "year": 1880
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Carey Thomson Sr homesteads the Thomson property near Vida",
+   "text": "In 1880, Carey Thomson Sr homesteaded property on the South bank of the McKenzie River. It was accessible only by ferry or boat.",
+   "media": null
+  },
+  {
+   "id": "1909-carey-thomson-begins-commercial-guiding-and",
+   "start": {
+    "year": 1909
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Carey Thomson begins commercial guiding and expands his homestead to become Thomson Lodge.",
+   "text": "He may have been the first person to guide anglers on the McKenzie River and built the first overnight accommodations, Thomson's Lodge, on the South Side of the McKenzie River near the town of Vida. Soon, other pioneer family members began commercial guiding, including Billy Price and Rube Montgomery, Ben Minney, and Felix Sparks. Each of these guides was part of a McKenzie River pioneer family.",
+   "media": {
+    "url": "https://media.oregonsboat.org/timeline/photos/52155877080.jpg",
+    "credit": "Thomson Family Photo",
+    "caption": "",
+    "width": 1600,
+    "height": 925
+   }
+  },
+  {
+   "id": "1911-dayton-thomson-begins-to-guide-in",
+   "start": {
+    "year": 1911
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Dayton Thomson begins to guide in 1911 at the age of 14 years old",
+   "text": "The Thomson Lodge was running a commercial guiding business. Dayton, the second oldest of the Thomson siblings, began guiding at 14 in 1911. Brothers Milo and York later followed him.",
+   "media": null
+  },
+  {
+   "id": "1914-ben-helfrich-owner-of-hafway-camp",
+   "start": {
+    "year": 1914
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Ben Helfrich, owner of Hafway Camp purchases the first Ford car in the McKenzie Valley",
+   "text": "",
+   "media": {
+    "url": "https://media.oregonsboat.org/timeline/photos/52153656425.jpg",
+    "credit": "Helfrich Family Photo",
+    "caption": "",
+    "width": 1600,
+    "height": 827
+   }
+  },
+  {
+   "id": "1915-first-cars-were-used-to-trailer",
+   "start": {
+    "year": 1915
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "First Cars were used to trailer boats back upriver",
+   "text": "In 1915 cars began to be used to trailer boats back up river after a day of fishing. Before cars arrived, the boats were trailerd back up river by horse and wagon.",
+   "media": null
+  },
+  {
+   "id": "1915-the-last-commercial-log-drive-in",
+   "start": {
+    "year": 1915
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "The Last Commercial Log Drive in the McKenzie River",
+   "text": "",
+   "media": {
+    "url": "https://media.oregonsboat.org/timeline/photos/52152591977.jpg",
+    "credit": "Oregon State Archives",
+    "caption": "",
+    "width": 1600,
+    "height": 1101
+   }
+  },
+  {
+   "id": "1920-john-shirley-west-begins-guiding-at",
+   "start": {
+    "year": 1920
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "John Shirley West begins guiding at the age of 19",
+   "text": "John used the old scows that were available on the McKenzie River. These long boats with up to 18-foot bottoms and 1-inch thick sideboards were heavy and shipped a lot of water.",
+   "media": null
+  },
+  {
+   "id": "1920-john-west-and-his-brother-ron",
+   "start": {
+    "year": 1920
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "John West and his brother Ron build the first guide boat with a 48 inch wide bottom and 14 ft long.",
+   "text": "This shorter and more nimble boat was lighter weight, more stable, and turned quicker. The boat had a large transom that went down river first and was used to shed the waves of the white water rapids.",
+   "media": null
+  },
+  {
+   "id": "1922-prince-helfrich-begings-to-guide-in",
+   "start": {
+    "year": 1922
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Prince Helfrich begings to guide in 1922 at 15 years old",
+   "text": "",
+   "media": {
+    "url": "https://media.oregonsboat.org/timeline/photos/52151177336.jpg",
+    "credit": "Helfrich Family Photo",
+    "caption": "",
+    "width": 400,
+    "height": 227
+   }
+  },
+  {
+   "id": "1923-tom-kaarhus-comes-to-eugene",
+   "start": {
+    "year": 1923
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Tom Kaarhus comes to Eugene",
+   "text": "",
+   "media": {
+    "url": "https://media.oregonsboat.org/timeline/photos/52151425504.jpg",
+    "credit": "Kaarhus Family Photo",
+    "caption": "",
+    "width": 354,
+    "height": 447
+   }
+  },
+  {
+   "id": "1925-veltie-pruitt-builds-the-first-lightweight",
+   "start": {
+    "year": 1925
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Veltie Pruitt builds the first lightweight board and batten boat",
+   "text": "",
+   "media": {
+    "url": "https://media.oregonsboat.org/timeline/photos/52159243362.jpg",
+    "credit": "Pruitt Family Photo",
+    "caption": "",
+    "width": 1600,
+    "height": 867
+   }
+  },
+  {
+   "id": "1928-veltie-pruitt-and-prince-helfrich-meet",
+   "start": {
+    "year": 1928
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Veltie Pruitt and Prince Helfrich meet",
+   "text": "1928 began a decade long adventure where Prince Helfrich and Veltie Pruitt used their lightweight boad and batten boats to scout the rivers and record the rapids of the major rivers in Oregon. They shared that information with the public via newspaper articals and finally with a movie called Shooting the Deschutes which played at the 1939 San Francisco World Expo.",
+   "media": null
+  },
+  {
+   "id": "1928-the-pruitt-helfrich-adventures-begin-for",
+   "start": {
+    "year": 1928
+   },
+   "end": {
+    "year": 1939
+   },
+   "approx": false,
+   "display_date": null,
+   "headline": "The Pruitt - Helfrich adventures begin. For the next eleven years they run the major rivers of Oregon and record and publish about their adventures.",
+   "text": "",
+   "media": {
+    "url": "https://media.oregonsboat.org/timeline/photos/52159254047.jpg",
+    "credit": "Pruit Family Collection",
+    "caption": "",
+    "width": 1111,
+    "height": 1600
+   }
+  },
+  {
+   "id": "1931-mckenzie-river-guides-association-is-formed",
+   "start": {
+    "year": 1931
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "McKenzie River Guides Association is formed",
+   "text": "Nine guides from the McKenzie River form a membership organization to support river health and access",
+   "media": null
+  },
+  {
+   "id": "1935-tom-kaarhus-opens-the-kaarhus-craft",
+   "start": {
+    "year": 1935
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Tom Kaarhus opens the Kaarhus Craft Shop",
+   "text": "",
+   "media": null
+  },
+  {
+   "id": "1937-mckenzie-river-guides-association-begin-what",
+   "start": {
+    "year": 1937
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "McKenzie River Guides Association begin, what soon becomes, the whitewater parade",
+   "text": "",
+   "media": {
+    "url": "https://media.oregonsboat.org/timeline/photos/52153216218.jpg",
+    "credit": "Helfrich Family Collection",
+    "caption": "",
+    "width": 1594,
+    "height": 1600
+   }
+  },
+  {
+   "id": "1938-goodpasture-bridge-is-built",
+   "start": {
+    "year": 1938
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Goodpasture Bridge is built",
+   "text": "",
+   "media": {
+    "url": "https://live.staticflickr.com/3367/5760296223_e4f67bb603_o.jpg",
+    "credit": "Curt Irish Flicker Stream",
+    "caption": "",
+    "width": 1023,
+    "height": 601
+   }
+  },
+  {
+   "id": "1939-pruitt-helfrich-movie-titled-shooting-the",
+   "start": {
+    "year": 1939
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Pruitt - Helfrich movie titled Shooting the Deschutes debuted at the San Francisco World Expo.",
+   "text": "",
+   "media": {
+    "url": "https://media.oregonsboat.org/timeline/photos/52151710625.jpg",
+    "credit": "Pruitt Historical Collection",
+    "caption": "",
+    "width": 1027,
+    "height": 1600
+   }
+  },
+  {
+   "id": "1939-veltie-pruitt-and-prince-helfrich-experience",
+   "start": {
+    "year": 1939
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Veltie Pruitt and Prince Helfrich experience the higher sided Kaarhus boats during filming of Abe Lincoln in Illinois (1939)",
+   "text": "Veltie and Prince introduced to the higher sided Kaarhus boat during filming of Abe Lincoln in Illinois (1939). Bye bye light board and batten boat. Veltie built his own Kaarhus boat from a Kaarhus kit the following year.",
+   "media": null
+  },
+  {
+   "id": "1939-woodie-hindman-runs-the-middle-fork",
+   "start": {
+    "year": 1939,
+    "month": 7,
+    "day": 4
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Woodie Hindman runs the Middle Fork of the Salmon – the first of the McKenzie guides to do so",
+   "text": "July of 1939, Woodie Hindman, and his wife Ruthie, launch at Bear Creek to run the Middle Fork of the Salmon – the first of the McKenzie guides to do so. Woodie introduced Prince to the river the next year.",
+   "media": {
+    "url": "https://media.oregonsboat.org/timeline/photos/52160293218.jpg",
+    "credit": "Pruitt Historical Collection",
+    "caption": "",
+    "width": 1600,
+    "height": 979
+   }
+  },
+  {
+   "id": "1940-winter-of-1940-woodie-builds-the",
+   "start": {
+    "year": 1940,
+    "month": 2
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Winter of 1940, Woodie builds the first double ender",
+   "text": "Winter of 1940, Woodie builds the first double ender, a 14-footer, but was unable to build the 16-footer until end of WWII due to material shortage of war effort. The larger double ender quickly became the guides boat of choice.",
+   "media": {
+    "url": "https://media.oregonsboat.org/timeline/photos/52155669474.jpg",
+    "credit": "",
+    "caption": "",
+    "width": 640,
+    "height": 480
+   }
+  },
+  {
+   "id": "1948-woodie-builds-first-double-ender-with",
+   "start": {
+    "year": 1948
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Woodie builds first double ender with transom for river guide Everett Spaulding",
+   "text": "Woodie builds first double ender with transom at behest of guide Everett Spaulding who wanted the pointed upriver bow replaced with a small transom. Woodie reluctantly complied, and ironically, this new boat type became the guides boat of choice. This also created ongoing confusion over which end of the boat is the bow, and which end is the stern. Sometimes things aren’t as they appear.",
+   "media": null
+  },
+  {
+   "id": "1962-martin-litton-commissions-the-first-two",
+   "start": {
+    "year": 1962
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "Martin Litton commissions the first two Colorado river dorys, built by Keith Steele",
+   "text": "",
+   "media": null
+  },
+  {
+   "id": "1976-mckenzie-river-drift-boat-recognized-as",
+   "start": {
+    "year": 1976
+   },
+   "end": null,
+   "approx": false,
+   "display_date": null,
+   "headline": "McKenzie River Drift Boat, recognized as Oregon Folk Art represented Oregon in the 1976 festival of folk art on the Washington D.C. mall sponsored by the Smithsonian Museum and the National Parks Service.",
+   "text": "",
+   "media": null
+  }
+ ]
+}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TIMELINE — OREGON'S BOAT</title>
-  <meta name="description" content="View the interactive historical timeline detailing key milestones in the development of the McKenzie River Drift Boat.">
+  <meta name="description" content="Explore the interactive timeline detailing key milestones in the development of the McKenzie River Drift Boat.">
   <link rel="canonical" href="https://oregonsboat.org/timeline.html">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="css/styles.css?v=9">
@@ -13,16 +13,21 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://oregonsboat.org/timeline.html">
   <meta property="og:title" content="Interactive Timeline — Oregon's Boat">
-  <meta property="og:description" content="View the interactive historical timeline detailing key milestones in the development of the McKenzie River Drift Boat.">
+  <meta property="og:description" content="Explore the interactive timeline detailing key milestones in the development of the McKenzie River Drift Boat.">
   <meta property="og:image" content="https://oregonsboat.org/assets/McKenzie_Driftboat_Festival.jpg">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://oregonsboat.org/timeline.html">
   <meta name="twitter:title" content="Interactive Timeline — Oregon's Boat">
-  <meta name="twitter:description" content="View the interactive historical timeline detailing key milestones in the development of the McKenzie River Drift Boat.">
+  <meta name="twitter:description" content="Explore the interactive timeline detailing key milestones in the development of the McKenzie River Drift Boat.">
   <meta name="twitter:image" content="https://oregonsboat.org/assets/McKenzie_Driftboat_Festival.jpg">
   <link rel="stylesheet" href="css/footer.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://media.oregonsboat.org">
+  <link rel="stylesheet" href="css/timeline.css?v=1">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -48,36 +53,19 @@
     </div>
   </header>
 
-  <!-- Single Main Landmark -->
-  <main id="main-content" style="padding-top: 1.5rem; padding-bottom: 3rem; max-width: 100%; width: 100%;">
-    <div class="story-header" style="margin-bottom: 1rem; max-width: 1200px; margin-left: auto; margin-right: auto; padding: 0 1.5rem;">
-      <h1 style="font-size: 1.65rem; margin-bottom: 0; line-height: 1.4;">
-        Interactive timeline of the development and evolution of the McKenzie River Drift Boat
-      </h1>
+  <main id="main-content" class="tl-page">
+    <div class="tl-intro">
+      <p class="tl-kicker" id="tl-range">Timeline</p>
+      <h1>The development and evolution of the McKenzie River drift boat</h1>
     </div>
 
-    <!-- Timeline Wrapper (Full Viewport Width) -->
-    <div class="timeline-container" style="max-width: 100%; width: 100%; border-left: none; border-right: none; border-radius: 0; margin: 0; padding: 0;">
-      <iframe 
-        class="timeline-iframe"
-        src="https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=1NgeLcnii5yswnkFsvMFv7q6j5-7_adkcOUPk4tuPmr4&font=Default&lang=en&initial_zoom=2&height=650" 
-        title="Interactive Timeline of the McKenzie River Drift Boat"
-        width="100%" 
-        height="650" 
-        loading="lazy"
-        webkitallowfullscreen 
-        mozallowfullscreen 
-        allowfullscreen 
-        frameborder="0">
-      </iframe>
-    </div>
+    <section class="tl" id="tl" aria-label="Interactive timeline"></section>
+    <p class="tl-hint">Use the arrows or your keyboard's arrow keys, click a moment on the year ruler, or drag the ruler to travel through time.</p>
 
-    <!-- Timeline Info/Instructions -->
-    <div style="margin-top: 2rem; text-align: center; color: var(--color-text-muted); max-width: 1200px; margin-left: auto; margin-right: auto; padding: 0 1.5rem;">
-      <p style="font-size: 0.95rem;">
-        💡 Use the arrows on the sides of the slider or drag the timeline items along the bottom ruler to navigate chronologically.
-      </p>
-    </div>
+    <ol class="tl-list" id="tl-list" aria-label="Timeline events"></ol>
+
+    <p class="tl-error" id="tl-error" hidden>The timeline couldn't be loaded just now. Please refresh the page to try again.</p>
+    <noscript><p class="tl-error">The timeline needs JavaScript turned on in your browser.</p></noscript>
   </main>
 
   <!-- Footer -->
@@ -105,5 +93,6 @@
 </footer>
 
   <script src="js/main.js?v=7"></script>
+  <script src="js/timeline.js?v=1" defer></script>
 </body>
 </html>

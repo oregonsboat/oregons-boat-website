@@ -37,6 +37,29 @@ Everything below is **live** and verified, unless it's marked otherwise.
 - Channel **Oregon's Boat**, handle **@OregonsBoat** (https://www.youtube.com/@OregonsBoat), created under oregonsboat@gmail.com. Trailer uploaded: https://youtu.be/KbPv5jRV2E8 (Public since 2026-12-11; the " -" in its title is fine, owner chose to keep it). Full film: https://youtu.be/vzS5Yr8r9KI (Public, uploaded 2026-12-11; embedding turned on by the owner 2026-12-11, verified). Both are linked from film.html structured data (sameAs). Thumbnails and channel picture were made for the owner in `~/Desktop/Oregons Boat YouTube thumbnails/`.
 - Footer now has "Watch on YouTube" next to Facebook (`.obf-socials` wrapper in `css/footer.css`). The archive's copy (public/footer.css, coming-soon.html, archive.html) got the same change; live and verified 2026-12-11.
 
+## Timeline rebuild (started 2026-12-11, in progress on `redesign`)
+
+Goal: replace the Knight Lab TimelineJS embed (Google Sheet `1NgeLcnii5yswnkFsvMFv7q6j5-7_adkcOUPk4tuPmr4` + Flickr photos) with our own timeline and an editor, content stored on Cloudflare (D1 for events, R2 `oregonsboat-media` for photos, Cloudflare Access email login for the editor).
+
+Steps: 1 design decisions (done) · 2 look-only sample on preview · 3 Cloudflare storage + editor lock · 4 move the 25 events and Flickr photos · 5 real timeline page reading Cloudflare · 6 editor · 7 test on preview · 8 make it live, then the owner closes Flickr.
+
+Owner's design decisions (2026-12-11):
+- Desktop: Knight Lab-style big story card with a sliding year ruler below. Phones: a simple vertical list.
+- **No colour bands / groups.** All content is of equal value; placement in time is what matters.
+- Keep the opening title card with its photo.
+- Event fields: date, headline, story, one photo, credit, caption. Extra links (film, archive) skipped for now.
+- Support approximate dates ("about 1920") and spans ("1928–1939").
+- Editor: email one-time-code login (Cloudflare Access); drafts until "Publish"; keep a history so changes can be undone; lives at /timeline/editor, separate from the archive curator portal.
+- Future idea: a timeline content card could let a curator tick an archived item to link it.
+- Close Flickr once all photos are copied to Cloudflare.
+- Content: "Hafway" is the historic spelling of that store, keep it. "fist double ender" → "first double ender".
+- Not answered, using the suggested defaults: uploads keep the original and make a web-size copy; each event gets its own shareable link.
+
+Step 2 (look-only sample) on `redesign`, 2026-12-11: `timeline.html` + `css/timeline.css` + `js/timeline.js` read `data/timeline.json` (24 events + title card, copied from the sheet via Knight Lab's sheets proxy). Desktop ≥820px: story card, prev/next arrows, keyboard arrows, draggable/zoomable year ruler, `#event-id` links. Phones: vertical list. The sample's 1928 Pruitt–Helfrich adventures entry was given an end year of 1939 to show a span.
+- Photos: 12 web-size copies (max 1600px) uploaded to R2 at `media.oregonsboat.org/timeline/photos/<flickr id>.jpg`. Full-size Flickr downloads are only in the session scratchpad; re-download originals in step 4 (Flickr rate-limits quick repeated requests).
+- **1931 Guides Association photo** (Flickr 52139000229) returns 404 on Flickr: missing on the live Knight Lab timeline too. Owner needs to supply it.
+- **Goodpasture Bridge photo** belongs to another Flickr user (Curt Irish, 36241830@N06), not Oregon's Boat. The sample links to it on Flickr; ask the owner about permission before copying it to R2, and before closing Flickr.
+
 ## Open items (in rough priority order)
 
 0. **Owner to-dos from 2026-12-11:**
