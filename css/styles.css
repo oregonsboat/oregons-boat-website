@@ -1032,3 +1032,54 @@ button.video-banner-meta:active {
     text-align: center;
   }
 }
+
+/* Festival page hero (matches the homepage look) */
+.event-hero {
+  position: relative;
+  background: #24150F url('../assets/McKenzie_Driftboat_Festival.jpg') center 55% / cover no-repeat;
+  color: #fff;
+  margin-bottom: 3.5rem;
+}
+.event-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(36,21,15,.92) 0%, rgba(36,21,15,.7) 45%, rgba(36,21,15,.15) 100%);
+}
+.event-hero-inner {
+  position: relative;
+  max-width: 1200px; margin: 0 auto;
+  padding: 6rem 2rem 5rem;
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: end;
+  min-height: 520px;
+}
+.event-eyebrow {
+  font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600;
+  color: #E8DF7A; margin-bottom: 1rem;
+}
+.event-title {
+  font-family: 'Antonio', sans-serif; font-weight: 700; color: #fff;
+  font-size: clamp(2.8rem, 5.2vw, 4.8rem); line-height: 1.02; letter-spacing: .01em;
+  margin: 0 0 1.2rem; text-shadow: 0 3px 18px rgba(0,0,0,.5);
+}
+.event-sub {
+  font-family: 'Source Serif 4', Georgia, serif; font-style: italic;
+  font-size: 1.2rem; line-height: 1.6; color: #F1E8D6; max-width: 520px; margin: 0;
+}
+.event-card {
+  background: #E8DF7A; color: #2A1A10;
+  padding: 2rem 2.2rem 2.2rem; box-shadow: 0 14px 40px rgba(0,0,0,.35);
+}
+.event-card-label { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; margin-bottom: .4rem; }
+.event-card-date { font-family: 'Antonio', sans-serif; font-weight: 700; font-size: 2.3rem; line-height: 1.05; margin-bottom: .8rem; }
+.event-card-meta { font-size: 1.05rem; line-height: 1.5; font-weight: 500; }
+.event-card-free { margin: .9rem 0 1.4rem; padding-top: .9rem; border-top: 1px solid rgba(42,26,16,.25); font-size: .95rem; }
+.event-card-btn {
+  display: inline-block; background: #24150F; color: #E8DF7A !important; text-decoration: none;
+  font-family: 'Antonio', sans-serif; font-weight: 700; letter-spacing: .1em; padding: .85rem 1.5rem;
+}
+.event-card-btn:hover { background: #3a2418; }
+@media (max-width: 860px) {
+  .event-hero::before { background: linear-gradient(180deg, rgba(36,21,15,.55) 0%, rgba(36,21,15,.88) 70%); }
+  .event-hero-inner { grid-template-columns: 1fr; padding: 4rem 1.2rem 2.5rem; min-height: 0; gap: 2rem; }
+  .event-card-date { font-size: 1.9rem; }
+}
