@@ -1,5 +1,5 @@
 /* Google Fonts Import */
-@import url('https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,700&display=swap');
 
 
 /* Color Variables & Styling Tokens */
@@ -1096,6 +1096,6 @@ button.video-banner-meta:active {
   .nav-container { padding: 0.75rem 2rem; }
   .logo-img { height: 76px; }
   .nav-menu { gap: 2.2rem; }
-  .nav-link { font-size: 1.45rem; font-weight: 400; }
+  .nav-link { font-size: 20px; font-weight: 600; letter-spacing: .16em; color: #F3E9D6; } /* same as the homepage side menu */
   [id] { scroll-margin-top: 125px; }
 }
