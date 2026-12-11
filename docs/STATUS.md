@@ -33,7 +33,7 @@ Everything below is **live** and verified, unless it's marked otherwise.
 ## YouTube (2026-12-11)
 
 - Channel **Oregon's Boat**, handle **@OregonsBoat** (https://www.youtube.com/@OregonsBoat), created under oregonsboat@gmail.com. Trailer uploaded: https://youtu.be/KbPv5jRV2E8 (Public since 2026-12-11; title still has a stray " -" before "Official Trailer"). Thumbnails and channel picture were made for the owner in `~/Desktop/Oregons Boat YouTube thumbnails/`.
-- Footer now has "Watch on YouTube" next to Facebook (`.obf-socials` wrapper in `css/footer.css`). **The archive's copy of the footer (public/footer.css plus its footer HTML) hasn't been updated yet.**
+- Footer now has "Watch on YouTube" next to Facebook (`.obf-socials` wrapper in `css/footer.css`). The archive's copy (public/footer.css, coming-soon.html, archive.html) got the same change; live and verified 2026-12-11.
 
 ## Open items (in rough priority order)
 
@@ -46,7 +46,8 @@ Everything below is **live** and verified, unless it's marked otherwise.
    - An email lock (Cloudflare Access) on the preview site.
    - Matching the homepage side menu (Antonio 600) to the lighter top menu (Antonio 400). The owner chose a lighter top menu and left the side menu as it is.
    - A pre-1970 photo appeal on the Share page. The owner removed it from the opening paragraph; it could go elsewhere if they want it.
-4. **Not verified live:** the archive curator's "Download original" button for full-resolution files.
+4. **Archive dependencies:** GitHub reports 60 Dependabot alerts on the archive repo (2 critical, 41 high). Not looked into yet.
+5. **Not verified live:** the archive curator's "Download original" button for full-resolution files.
 
 ## Decisions the owner has made (don't undo without asking)
 
