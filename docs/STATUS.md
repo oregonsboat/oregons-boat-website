@@ -1,6 +1,6 @@
 # Oregon's Boat: project status and handoff
 
-Last updated: **2026-12-11** (Film page redesign, self-hosted video). Before that: 2026-12-10, the session that moved everything to Cloudflare and launched the new site. Rules and architecture are in [../CLAUDE.md](../CLAUDE.md).
+Last updated: **2026-12-11**, end of session: Film page redesign, self-hosted video, YouTube channel with trailer and full film, archive footer and security updates. Before that: 2026-12-10, the session that moved everything to Cloudflare and launched the new site. Rules and architecture are in [../CLAUDE.md](../CLAUDE.md).
 
 ## Where things stand
 
@@ -27,7 +27,9 @@ Everything below is **live** and verified, unless it's marked otherwise.
 - Act start times (from the film's title cards; owner still to confirm): I 1:37, II 6:52 "Transportable", III 10:55 "Prominence 1935", IV 16:50 "Performance 1940", V 24:57 "Influence 1962".
 - **Video hosting moved off Vimeo** (owner wants to drop the Vimeo subscription): film and trailer stream as HLS from Cloudflare R2 bucket **oregonsboat-media** (account oregonsboat@gmail.com, free tier) at **https://media.oregonsboat.org/** (`film/master.m3u8`, `trailer/master.m3u8`; 1080p/720p/480p). CORS allows oregonsboat.org, www, the redesign preview and localhost:8765. Safari/iOS play HLS natively; others load hls.js 1.7.5 from jsdelivr on first click.
 - Source master: owner's Mac, `~/Desktop/Wooden Boat Festival/Oregons Boat/` (4K, 5.1, 35:12). Encodes in `redesign/stream-build/` (not committed). Wrangler is logged in to the Oregon's Boat account with `XDG_CONFIG_HOME=$HOME/.wrangler-oregonsboat` (kept apart from another Cloudflare login on this Mac).
-- Live and checked on 2026-12-11; the owner can now cancel or downgrade Vimeo (the site no longer uses it). Plan: YouTube channel for discovery (owner to decide whether the full film goes there; festival eligibility).
+- Live and checked on 2026-12-11. The site no longer uses Vimeo. YouTube is for discovery only; the site never embeds YouTube.
+- R2's billing method is the owner's personal PayPal (flagged to them; free tier, so no charges expected).
+- 2026-12-11 later: film.html structured data got `sameAs` links to the YouTube film, trailer and channel (live, verified).
 - Media isn't edge-cached yet (`cf-cache-status: DYNAMIC`); fine within R2's free 10M reads/month, but a Cache Rule for media.oregonsboat.org would speed it up.
 
 ## YouTube (2026-12-11)
@@ -37,6 +39,11 @@ Everything below is **live** and verified, unless it's marked otherwise.
 
 ## Open items (in rough priority order)
 
+0. **Owner to-dos from 2026-12-11:**
+   - Cancel Vimeo, after playing the film once on oregonsboat.org/film themselves.
+   - Confirm the act start times above.
+   - Optional: paste "Watch the full documentary: https://youtu.be/vzS5Yr8r9KI" at the top of the trailer's YouTube description.
+   - Optional (Claude can do it): a Cloudflare Cache Rule for media.oregonsboat.org.
 1. **mckenziedriftboat.com transfer:** forwarding to oregonsboat.org already works through Cloudflare (re-checked 2026-12-11: 301 to oregonsboat.org). On 2026-12-11 the registry still showed `pendingTransfer` (registrar: Wild West Domains / GoDaddy). Confirm it now shows Cloudflare as registrar. If not, the owner can approve it under GoDaddy → Domains → Transfers → Transfer Out; it also completes on its own within 5 days. Once it arrives, ask the owner whether the registrant contact should be Oregon's Boat or themselves.
 2. **Delete the old Netlify site:** it has been replaced by Cloudflare Pages. Walk the owner through deleting it (Netlify dashboard → site → Site configuration → Delete site) once they're comfortable everything works.
 3. **Ideas offered but not decided:**
@@ -47,7 +54,8 @@ Everything below is **live** and verified, unless it's marked otherwise.
    - Matching the homepage side menu (Antonio 600) to the lighter top menu (Antonio 400). The owner chose a lighter top menu and left the side menu as it is.
    - A pre-1970 photo appeal on the Share page. The owner removed it from the opening paragraph; it could go elsewhere if they want it.
 4. **Archive dependencies (updated 2026-12-11, live):** express deps, multer 2.5 and sharp 0.35.6 updated; Node pinned to 22.x. sqlite3 stays on 5.1.7 because 6.0.1's prebuilt binary fails on Render (ERR_DLOPEN_FAILED). Remaining alerts are in sqlite3 5's install-time tools (node-gyp, tar), not the running server. Retry sqlite3 6.x when a newer release is out.
-5. **Not verified live:** the archive curator's "Download original" button for full-resolution files.
+5. **Archive repo housekeeping:** its Dependabot count on GitHub should drop to about 10 after the 2026-12-11 updates; nothing else pending there.
+6. **Not verified live:** the archive curator's "Download original" button for full-resolution files.
 
 ## Decisions the owner has made (don't undo without asking)
 
@@ -60,8 +68,11 @@ Everything below is **live** and verified, unless it's marked otherwise.
 - The archive stays hidden behind the coming soon page until the owner decides to open it.
 - The shared footer is based on the homepage footer. The archive's own About/Browse/Curator links were left out of the public footer.
 - Festival date rule: the fourth Saturday in April.
+- Video: self-hosted on Cloudflare R2 for the site, YouTube for discovery. Full film is public on YouTube with embedding on (owner's choice, 2026-12-11).
+- The " -" in the YouTube trailer title stays; don't raise it again.
 
 ## Where the history lives
 
 - Git history of both repos: commit messages describe each change.
+- The 2026-12-11 session (Film page, video hosting, YouTube, archive updates) is saved by Claude Code under this project's folder.
 - The full transcript of the 2026-12-10 session is saved by Claude Code under the FUBAR WEBSITE project. That session was started from the wrong folder; FUBAR itself wasn't changed.
