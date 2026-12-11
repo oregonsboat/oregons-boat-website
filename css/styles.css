@@ -1096,6 +1096,6 @@ button.video-banner-meta:active {
   .nav-container { padding: 0.75rem 2rem; }
   .logo-img { height: 76px; }
   .nav-menu { gap: 2.2rem; }
-  .nav-link { font-size: 20px; font-weight: 600; letter-spacing: .16em; color: #F3E9D6; } /* same as the homepage side menu */
+  .nav-link { font-size: 20px; font-weight: 400; letter-spacing: .16em; color: #F3E9D6; } /* same size as the homepage side menu, lighter weight */
   [id] { scroll-margin-top: 125px; }
 }
