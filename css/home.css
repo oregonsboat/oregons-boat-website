@@ -100,8 +100,9 @@ a { color: inherit; }
 .who a { font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--gold-ink); }
 a.caption-link { color: inherit; }
 .caption {
-  position: absolute; z-index: 2; left: calc(34% + 6% * 0.34 + 18px); bottom: 14px;
-  font-size: 12px; color: rgba(255,255,255,.75); max-width: 300px;
+  position: absolute; z-index: 2; left: calc(max(320px, 34%) + 6% * 0.66); top: 24px; margin: 0;
+  font-size: 12px; line-height: 1.45; color: rgba(255,255,255,.8); text-shadow: 0 1px 6px rgba(0,0,0,.7);
+  max-width: min(300px, calc(100% - max(320px, 34%) - 340px));
 }
 
 /* ---------- Below the fold ---------- */
