@@ -58,7 +58,7 @@ Owner's design decisions (2026-12-11):
 Step 2 (look-only sample) on `redesign`, 2026-12-11: `timeline.html` + `css/timeline.css` + `js/timeline.js` read `data/timeline.json` (24 events + title card, copied from the sheet via Knight Lab's sheets proxy). Desktop ≥820px: story card, prev/next arrows, keyboard arrows, draggable/zoomable year ruler, `#event-id` links. Phones: vertical list. The sample's 1928 Pruitt–Helfrich adventures entry was given an end year of 1939 to show a span.
 - Photos: 12 web-size copies (max 1600px) uploaded to R2 at `media.oregonsboat.org/timeline/photos/<flickr id>.jpg`. Full-size Flickr downloads are only in the session scratchpad; re-download originals in step 4 (Flickr rate-limits quick repeated requests).
 - **1931 Guides Association photo** (Flickr 52139000229) returns 404 on Flickr: missing on the live Knight Lab timeline too. Owner needs to supply it.
-- **Goodpasture Bridge photo** belongs to another Flickr user (Curt Irish, 36241830@N06), not Oregon's Boat. The sample links to it on Flickr; ask the owner about permission before copying it to R2, and before closing Flickr.
+- **Goodpasture Bridge photo** belongs to Curt Irish (Flickr 36241830@N06). The owner has Curt Irish's approval to use his photos (confirmed 2026-12-11); copied to R2 like the others.
 
 ## Open items (in rough priority order)
 

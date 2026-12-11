@@ -3,7 +3,7 @@
    Phones (under 820px): a simple vertical list.
    Data: data/timeline.json for now; later the Cloudflare API. */
 (() => {
-  const DATA_URL = 'data/timeline.json?v=1';
+  const DATA_URL = 'data/timeline.json?v=2';
   const DESKTOP = window.matchMedia('(min-width: 820px)');
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
 
