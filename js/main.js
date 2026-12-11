@@ -18,15 +18,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Dynamic Active Page Link Highlighter
-  const currentPath = window.location.pathname;
+  // Works with clean addresses (/timeline) and full ones (/timeline.html)
+  const pageName = (p) => (p || '').split('#')[0].split('?')[0].replace(/^.*\//, '').replace(/\.html$/, '') || 'index';
+  const currentPage = pageName(window.location.pathname);
   navLinks.forEach(link => {
-    const linkPath = link.getAttribute('href');
-    // Match root page or specific pathnames
-    if (
-      currentPath === linkPath || 
-      (linkPath === 'index.html' && (currentPath === '/' || currentPath.endsWith('/index.html') || currentPath === '')) ||
-      (linkPath !== 'index.html' && !linkPath.includes('#') && currentPath.includes(linkPath))
-    ) {
+    const linkPath = link.getAttribute('href') || '';
+    if (!/^https?:/.test(linkPath) && !linkPath.startsWith('#') && pageName(linkPath) === currentPage) {
       link.classList.add('active');
       link.setAttribute('aria-current', 'page');
     } else {
