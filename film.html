@@ -14,14 +14,14 @@
   <meta property="og:url" content="https://oregonsboat.org/film.html">
   <meta property="og:title" content="OREGON'S BOAT — McKenzie River Drift Boat Documentary">
   <meta property="og:description" content="Explore the history, evolution, and legacy of the McKenzie River Drift Boat through the award-winning documentary film.">
-  <meta property="og:image" content="https://oregonsboat.org/assets/McKenzie_Driftboat_Festival.jpg">
+  <meta property="og:image" content="https://oregonsboat.org/assets/film/hero-poster.jpg">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://oregonsboat.org/film.html">
   <meta name="twitter:title" content="OREGON'S BOAT — McKenzie River Drift Boat Documentary">
   <meta name="twitter:description" content="Explore the history, evolution, and legacy of the McKenzie River Drift Boat through the award-winning documentary film.">
-  <meta name="twitter:image" content="https://oregonsboat.org/assets/McKenzie_Driftboat_Festival.jpg">
+  <meta name="twitter:image" content="https://oregonsboat.org/assets/film/hero-poster.jpg">
 
   <!-- Wikipedia / Citoid Citation Metadata -->
   <meta name="citation_title" content="The Evolution and History of the McKenzie River Drift Boat">
@@ -58,13 +58,18 @@
         "@type": "Movie",
         "@id": "https://oregonsboat.org/#movie",
         "name": "Oregon's Boat",
+        "duration": "PT35M12S",
+        "image": "https://oregonsboat.org/assets/film/hero-poster.jpg",
         "description": "A documentary chronicle following the linear evolution of the McKenzie River Drift Boat.",
         "url": "https://oregonsboat.org/film.html",
         "trailer": {
           "@type": "VideoObject",
           "name": "Oregon's Boat Trailer",
-          "embedUrl": "https://player.vimeo.com/video/1153368630",
-          "thumbnailUrl": "https://oregonsboat.org/assets/McKenzie_Driftboat_Festival.jpg",
+          "contentUrl": "https://media.oregonsboat.org/trailer/master.m3u8",
+          "embedUrl": "https://oregonsboat.org/film",
+          "duration": "PT1M22S",
+          "description": "Official trailer for Oregon's Boat, the documentary about the McKenzie River drift boat.",
+          "thumbnailUrl": "https://oregonsboat.org/assets/film/hero-poster.jpg",
           "uploadDate": "2024-11-01"
         },
         "award": [
@@ -97,7 +102,9 @@
     ]
   }
   </script>
+  <link rel="preconnect" href="https://media.oregonsboat.org" crossorigin>
   <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/film.css?v=1">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -123,44 +130,78 @@
     </div>
   </header>
 
-  <!-- Movie Banner Section (Full-Width Background) -->
-  <section class="video-banner-section">
-    <div class="video-banner-overlay"></div>
-    <div class="video-banner-content">
-      <div class="video-banner-header">
-        <h1 class="video-banner-title">Born on Oregon’s Wild Rivers.<br class="mobile-break"> Known Worldwide.</h1>
-        <p class="video-banner-subhead">Play the Official Documentary &amp; Discover How a “Bathtub with Oarlocks” Changed Whitewater History</p>
-        <button type="button" class="video-banner-meta" id="play-movie-btn" aria-label="Play Oregon's Boat Documentary">
-          <span>▶ Play Movie (Run time: 35 minutes)</span>
-        </button>
-      </div>
-
-      <div class="video-container">
-        <iframe 
-          src="https://player.vimeo.com/video/1153368630?controls=1&api=1" 
-          title="Oregon's Boat Documentary Video Player"
-          width="100%" 
-          height="100%" 
-          frameborder="0" 
-          loading="lazy"
-          allow="autoplay; fullscreen; picture-in-picture" 
-          allowfullscreen>
-        </iframe>
-      </div>
-      
-      <!-- Laurels Display directly below the Movie Player -->
-      <div class="video-banner-laurels">
-        <img src="assets/laurel_odff_winner.png" alt="Oregon Documentary Film Festival Winner" width="110" height="75" loading="lazy" decoding="async">
-        <img src="assets/laurel_nature_borders.png" alt="Nature Without Borders Best of Show" width="110" height="75" loading="lazy" decoding="async">
-        <img src="assets/laurel_winner_best_short.png" alt="Winner Best Short Film" width="110" height="75" loading="lazy" decoding="async">
-        <img src="assets/laurel_east_village.png" alt="East Village NY Film Festival Best Director" width="110" height="75" loading="lazy" decoding="async">
-        <img src="assets/laurel_best_shorts.png" alt="Best Shorts Competition" width="110" height="75" loading="lazy" decoding="async">
-        <img src="assets/laurel_oregon_coast.png" alt="Oregon Coast Film Festival Closing Film" width="110" height="75" loading="lazy" decoding="async">
-        <img src="assets/laurel_indiefest.png" alt="IndieFEST Award of Merit" width="110" height="75" loading="lazy" decoding="async">
-        <img src="assets/laurel_lwff_honorable.png" alt="Lookout Wild Film Festival Honorable Mention" width="110" height="75" loading="lazy" decoding="async">
+  <!-- Film launcher: looping footage, big play button -->
+  <section class="film-hero" aria-labelledby="film-title">
+    <video class="film-hero-bg" src="assets/film/hero-loop.mp4" poster="assets/film/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <div class="film-hero-inner">
+      <p class="film-kicker">An award-winning documentary</p>
+      <h1 id="film-title" class="film-title">Oregon's Boat</h1>
+      <p class="film-sub">The McKenzie River Drift Boat</p>
+      <button type="button" class="film-play" data-play="trailer" aria-label="Play the trailer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></button>
+      <div class="film-btns">
+        <button type="button" class="film-btn film-btn-solid" data-play="film">&#9654;&nbsp; Watch the film · 35 min</button>
+        <button type="button" class="film-btn film-btn-line" data-play="trailer">Watch trailer · 1 min</button>
       </div>
     </div>
+    <a class="film-scroll" href="#chapters">Scroll &darr;</a>
   </section>
+
+  <!-- Laurels -->
+  <a class="film-laurels" href="#awards" aria-label="See all awards and festival selections">
+    <img src="assets/laurel_odff_winner.png" alt="Oregon Documentary Film Festival Winner" width="110" height="75" decoding="async">
+    <img src="assets/laurel_nature_borders.png" alt="Nature Without Borders Best of Show" width="110" height="75" decoding="async">
+    <img src="assets/laurel_winner_best_short.png" alt="Winner Best Short Film" width="110" height="75" decoding="async">
+    <img src="assets/laurel_east_village.png" alt="East Village NY Film Festival Best First Time Director" width="110" height="75" decoding="async">
+    <img src="assets/laurel_best_shorts.png" alt="Best Shorts Competition" width="110" height="75" decoding="async">
+    <img src="assets/laurel_oregon_coast.png" alt="Oregon Coast Film Festival Closing Film" width="110" height="75" decoding="async">
+    <img src="assets/laurel_indiefest.png" alt="IndieFEST Award of Merit" width="110" height="75" decoding="async">
+    <img src="assets/laurel_lwff_honorable.png" alt="Lookout Wild Film Festival Honorable Mention" width="110" height="75" decoding="async">
+  </a>
+
+  <!-- Quote -->
+  <section class="film-quote">
+    <p>&ldquo;A bathtub with oarlocks&rdquo; that went from the McKenzie River to the Grand Canyon, and changed whitewater history.</p>
+    <span>The story of Oregon's Boat</span>
+  </section>
+
+  <!-- Chapters -->
+  <section id="chapters" class="film-chapters" aria-labelledby="chapters-heading">
+    <h2 id="chapters-heading">The film in five acts</h2>
+    <p>Pick a chapter and the film starts right there.</p>
+    <ol class="film-strip">
+        <li><button type="button" class="chapter-card" data-play="film" data-start="97" aria-label="Play Act I, John West, from 1:37">
+          <img src="assets/film/act1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <span class="chapter-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>
+          <span class="chapter-cap"><span class="chapter-num">Act I · 1:37</span><span class="chapter-who">John West</span><span class="chapter-sub">The bathtub design</span></span>
+        </button></li>
+        <li><button type="button" class="chapter-card" data-play="film" data-start="412" aria-label="Play Act II, Pruitt &amp; Helfrich, from 6:52">
+          <img src="assets/film/act2.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <span class="chapter-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>
+          <span class="chapter-cap"><span class="chapter-num">Act II · 6:52</span><span class="chapter-who">Pruitt &amp; Helfrich</span><span class="chapter-sub">Transportable · mid-1920s</span></span>
+        </button></li>
+        <li><button type="button" class="chapter-card" data-play="film" data-start="655" aria-label="Play Act III, Tom Kaarhus, from 10:55">
+          <img src="assets/film/act3.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <span class="chapter-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>
+          <span class="chapter-cap"><span class="chapter-num">Act III · 10:55</span><span class="chapter-who">Tom Kaarhus</span><span class="chapter-sub">Prominence · 1935</span></span>
+        </button></li>
+        <li><button type="button" class="chapter-card" data-play="film" data-start="1010" aria-label="Play Act IV, Woodie Hindman, from 16:50">
+          <img src="assets/film/act4.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <span class="chapter-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>
+          <span class="chapter-cap"><span class="chapter-num">Act IV · 16:50</span><span class="chapter-who">Woodie Hindman</span><span class="chapter-sub">Performance · 1940</span></span>
+        </button></li>
+        <li><button type="button" class="chapter-card" data-play="film" data-start="1497" aria-label="Play Act V, Martin Litton, from 24:57">
+          <img src="assets/film/act5.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <span class="chapter-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>
+          <span class="chapter-cap"><span class="chapter-num">Act V · 24:57</span><span class="chapter-who">Martin Litton</span><span class="chapter-sub">Influence · 1962</span></span>
+        </button></li>
+    </ol>
+  </section>
+
+  <!-- Theater: the player opens here -->
+  <div class="theater" id="theater" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+    <button type="button" class="theater-close" aria-label="Close the video">&#10005; Close</button>
+    <div class="theater-screen"></div>
+  </div>
 
   <!-- Main Content -->
   <main id="main-content">
@@ -264,7 +305,7 @@
         <!-- Act 1 -->
         <div id="john-west" class="act-card">
           <div>
-            <div class="act-num">Act I</div>
+            <div class="act-num">Act I <button type="button" class="act-watch" data-play="film" data-start="97">&#9654; Watch from 1:37</button></div>
             <h3 class="act-title">John West &amp; The Bathtub Design</h3>
             <div class="act-body">
               <p>
@@ -280,7 +321,7 @@
         <!-- Act 2 -->
         <div id="veltie-pruitt" class="act-card">
           <div>
-            <div class="act-num">Act II</div>
+            <div class="act-num">Act II <button type="button" class="act-watch" data-play="film" data-start="412">&#9654; Watch from 6:52</button></div>
             <h3 class="act-title">Veltie Pruitt &amp; Prince Helfrich</h3>
             <div class="act-body">
               <p>
@@ -296,7 +337,7 @@
         <!-- Act 3 -->
         <div id="tom-kaarhus" class="act-card">
           <div>
-            <div class="act-num">Act III</div>
+            <div class="act-num">Act III <button type="button" class="act-watch" data-play="film" data-start="655">&#9654; Watch from 10:55</button></div>
             <h3 class="act-title">Tom Kaarhus &amp; Plywood Kits</h3>
             <div class="act-body">
               <p>
@@ -312,7 +353,7 @@
         <!-- Act 4 -->
         <div id="woodie-hindman" class="act-card">
           <div>
-            <div class="act-num">Act IV</div>
+            <div class="act-num">Act IV <button type="button" class="act-watch" data-play="film" data-start="1010">&#9654; Watch from 16:50</button></div>
             <h3 class="act-title">Woodie Hindman &amp; The Double-Ender</h3>
             <div class="act-body">
               <p>
@@ -328,7 +369,7 @@
         <!-- Act 5 -->
         <div id="martin-litton" class="act-card">
           <div>
-            <div class="act-num">Act V</div>
+            <div class="act-num">Act V <button type="button" class="act-watch" data-play="film" data-start="1497">&#9654; Watch from 24:57</button></div>
             <h3 class="act-title">Grand Canyon Exploration &amp; Advocacy</h3>
             <div class="act-body">
               <p>
@@ -408,5 +449,6 @@
 </footer>
 
   <script src="js/main.js?v=7"></script>
+  <script src="js/film.js?v=1"></script>
 </body>
 </html>

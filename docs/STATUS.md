@@ -1,6 +1,6 @@
 # Oregon's Boat: project status and handoff
 
-Last updated: **2026-12-10**, at the end of the session that moved everything to Cloudflare and launched the new site. Rules and architecture are in [../CLAUDE.md](../CLAUDE.md).
+Last updated: **2026-12-11** (Film page redesign, self-hosted video). Before that: 2026-12-10, the session that moved everything to Cloudflare and launched the new site. Rules and architecture are in [../CLAUDE.md](../CLAUDE.md).
 
 ## Where things stand
 
@@ -21,9 +21,18 @@ Everything below is **live** and verified, unless it's marked otherwise.
 - **GitHub:** the site repo now belongs to the **oregonsboat** account. The randydersham-eng account still has push access.
 - **GoDaddy:** cleanup is done. A free GoDaddy website-builder product can't be deleted; it's harmless.
 
+## Film page redesign (2026-12-11, on the `redesign` preview, not live yet)
+
+- New `film.html` top: looping silent footage (`assets/film/hero-loop.mp4`, 13 s cut from the trailer) behind a gold play button; "Watch the film" / "Watch trailer" open a full-screen theater (`js/film.js`, `css/film.css`). Laurel band, the owner-approved quote band, a "film in five acts" strip whose cards start the film at each act, the existing Awards section, and the act write-ups (each with a "Watch from" button).
+- Act start times (from the film's title cards; owner still to confirm): I 1:37, II 6:52 "Transportable", III 10:55 "Prominence 1935", IV 16:50 "Performance 1940", V 24:57 "Influence 1962".
+- **Video hosting moved off Vimeo** (owner wants to drop the Vimeo subscription): film and trailer stream as HLS from Cloudflare R2 bucket **oregonsboat-media** (account oregonsboat@gmail.com, free tier) at **https://media.oregonsboat.org/** (`film/master.m3u8`, `trailer/master.m3u8`; 1080p/720p/480p). CORS allows oregonsboat.org, www, the redesign preview and localhost:8765. Safari/iOS play HLS natively; others load hls.js 1.7.5 from jsdelivr on first click.
+- Source master: owner's Mac, `~/Desktop/Wooden Boat Festival/Oregons Boat/` (4K, 5.1, 35:12). Encodes in `redesign/stream-build/` (not committed). Wrangler is logged in to the Oregon's Boat account with `XDG_CONFIG_HOME=$HOME/.wrangler-oregonsboat` (kept apart from another Cloudflare login on this Mac).
+- Don't cancel Vimeo until the new page is live and checked. Plan: YouTube channel for discovery (owner to decide whether the full film goes there; festival eligibility).
+- Media isn't edge-cached yet (`cf-cache-status: DYNAMIC`); fine within R2's free 10M reads/month, but a Cache Rule for media.oregonsboat.org would speed it up.
+
 ## Open items (in rough priority order)
 
-1. **mckenziedriftboat.com transfer:** forwarding to oregonsboat.org already works through Cloudflare. On 2026-12-10 the registry still showed `pendingTransfer` (registrar: Wild West Domains / GoDaddy). Confirm it now shows Cloudflare as registrar. If not, the owner can approve it under GoDaddy → Domains → Transfers → Transfer Out; it also completes on its own within 5 days. Once it arrives, ask the owner whether the registrant contact should be Oregon's Boat or themselves.
+1. **mckenziedriftboat.com transfer:** forwarding to oregonsboat.org already works through Cloudflare (re-checked 2026-12-11: 301 to oregonsboat.org). On 2026-12-11 the registry still showed `pendingTransfer` (registrar: Wild West Domains / GoDaddy). Confirm it now shows Cloudflare as registrar. If not, the owner can approve it under GoDaddy → Domains → Transfers → Transfer Out; it also completes on its own within 5 days. Once it arrives, ask the owner whether the registrant contact should be Oregon's Boat or themselves.
 2. **Delete the old Netlify site:** it has been replaced by Cloudflare Pages. Walk the owner through deleting it (Netlify dashboard → site → Site configuration → Delete site) once they're comfortable everything works.
 3. **Ideas offered but not decided:**
    - Shop/Donate: Snipcart isn't configured, and `cart.html` isn't linked from the menu.
