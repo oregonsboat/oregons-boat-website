@@ -53,3 +53,6 @@
 }
 .sh h1::after, .sh h2::after { display: none; }
 .sh h1, .sh h2 { border: 0; text-decoration: none; }
+.sh-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+.sh-submit:disabled { opacity: .6; cursor: default; }
+a.sh-link { text-decoration: none; display: inline-block; }

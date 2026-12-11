@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/share.css?v=3">
+  <link rel="stylesheet" href="css/share.css?v=4">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
@@ -84,17 +84,23 @@
         <label class="sh-field"><span>Tell us about it</span><textarea name="story" rows="5" required></textarea></label>
 
         <p class="sh-error" id="shError" role="alert" hidden>Please add your name, a valid email and a few words about what you have.</p>
-        <button type="submit" class="sh-submit">Continue to email</button>
-        <p class="sh-note">This opens your email app with your message ready to send to <strong>oregonsboat@gmail.com</strong>.</p>
+        <input type="checkbox" name="botcheck" class="sh-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="sh-submit" id="shSubmit">Send</button>
+        <p class="sh-note">Your message goes straight to Oregon’s Boat. We’ll reply by email.</p>
       </form>
 
       <div class="sh-card sh-done" id="shDone" hidden>
-        <h2>Almost there.</h2>
-        <p>Your email app should now be open with your message ready. Just press <strong>Send</strong>.</p>
-        <p class="sh-muted">Didn’t open? Copy your message and email it to <strong>oregonsboat@gmail.com</strong>.</p>
+        <h2>Thank you.</h2>
+        <p>Your message is on its way to Oregon’s Boat. We’ll be in touch soon.</p>
+        <div class="sh-actions"><a class="sh-link" href="index.html">Back to the home page</a></div>
+      </div>
+
+      <div class="sh-card sh-done" id="shFail" hidden>
+        <h2>That didn’t go through.</h2>
+        <p>Sorry, something went wrong sending your message. You can send it by email instead.</p>
         <div class="sh-actions">
-          <button type="button" class="sh-submit" id="shCopy">Copy message</button>
-          <button type="button" class="sh-link" id="shBack">Edit message</button>
+          <button type="button" class="sh-submit" id="shMail">Send by email instead</button>
+          <button type="button" class="sh-link" id="shBack">Back to the form</button>
         </div>
       </div>
 
@@ -123,6 +129,6 @@
   </footer>
 
   <script src="js/main.js"></script>
-  <script src="js/share.js"></script>
+  <script src="js/share.js?v=4"></script>
 </body>
 </html>
