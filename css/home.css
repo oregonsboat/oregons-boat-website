@@ -47,7 +47,7 @@ a { color: inherit; }
   padding: 48px 40px 40px;
   box-shadow: 0 0 60px rgba(0,0,0,.45);
 }
-.panel-logo { width: 78%; max-width: 280px; margin: 6px 0 8px; }
+.panel-logo { width: 78%; max-width: 280px; height: auto; margin: 6px 0 8px; }
 .panel-tag {
   font-family: 'Source Serif 4', serif; font-style: italic; font-size: 15px;
   color: #D9C9AA; margin: 0 0 30px; text-align: center;
