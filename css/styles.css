@@ -1088,3 +1088,14 @@ button.video-banner-meta:active {
 /* Anchored sections land below the sticky menu bar */
 [id] { scroll-margin-top: 170px; }
 @media (max-width: 768px) { [id] { scroll-margin-top: 110px; } }
+
+/* ===== Slimmer header: smaller logo, stronger menu links (desktop and tablet) ===== */
+.nav-link::after { background-color: #E8DF7A; }           /* gold underline on mahogany */
+.nav-link.active { color: #ffffff; }
+@media (min-width: 769px) {
+  .nav-container { padding: 0.75rem 2rem; }
+  .logo-img { height: 76px; }
+  .nav-menu { gap: 2.2rem; }
+  .nav-link { font-size: 1.45rem; font-weight: 400; }
+  [id] { scroll-margin-top: 125px; }
+}
