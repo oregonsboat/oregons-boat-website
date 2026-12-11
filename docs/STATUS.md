@@ -32,7 +32,7 @@ Everything below is **live** and verified, unless it's marked otherwise.
 
 ## YouTube (2026-12-11)
 
-- Channel **Oregon's Boat**, handle **@OregonsBoat** (https://www.youtube.com/@OregonsBoat), created under oregonsboat@gmail.com. Trailer uploaded: https://youtu.be/KbPv5jRV2E8 (Public since 2026-12-11; title still has a stray " -" before "Official Trailer"). Thumbnails and channel picture were made for the owner in `~/Desktop/Oregons Boat YouTube thumbnails/`.
+- Channel **Oregon's Boat**, handle **@OregonsBoat** (https://www.youtube.com/@OregonsBoat), created under oregonsboat@gmail.com. Trailer uploaded: https://youtu.be/KbPv5jRV2E8 (Public since 2026-12-11; the " -" in its title is fine, owner chose to keep it). Full film uploaded 2026-12-11, link not yet recorded. Thumbnails and channel picture were made for the owner in `~/Desktop/Oregons Boat YouTube thumbnails/`.
 - Footer now has "Watch on YouTube" next to Facebook (`.obf-socials` wrapper in `css/footer.css`). The archive's copy (public/footer.css, coming-soon.html, archive.html) got the same change; live and verified 2026-12-11.
 
 ## Open items (in rough priority order)
