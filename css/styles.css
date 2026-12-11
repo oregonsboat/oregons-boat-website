@@ -1084,3 +1084,7 @@ button.video-banner-meta:active {
   .event-hero-inner { grid-template-columns: 1fr; padding: 4rem 1.2rem 2.5rem; min-height: 0; gap: 2rem; }
   .event-card-date { font-size: 1.9rem; }
 }
+
+/* Anchored sections land below the sticky menu bar */
+[id] { scroll-margin-top: 170px; }
+@media (max-width: 768px) { [id] { scroll-margin-top: 110px; } }
