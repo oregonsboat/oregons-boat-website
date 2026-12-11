@@ -214,9 +214,9 @@
 .tl-nav {
   position: relative;
   height: 230px;
-  background: #24150F;
-  background-image: radial-gradient(120% 140% at 15% 0%, rgba(176,138,72,.14), transparent 60%);
-  border-top: 3px solid #B08A48;
+  background: #EAE0CD;
+  border-top: 1px solid rgba(36,21,15,.14);
+  box-shadow: inset 0 8px 14px -12px rgba(36,21,15,.35);
   overflow: hidden;
   cursor: grab;
   touch-action: pan-y;
@@ -233,10 +233,11 @@
   right: 0;
   bottom: 0;
   height: 34px;
-  border-top: 1px solid rgba(229,216,191,.28);
+  border-top: 1px solid rgba(36,21,15,.35);
+  background: #E2D6BF;
 }
-.tl-tick { position: absolute; top: 0; width: 1px; height: 6px; background: rgba(229,216,191,.28); }
-.tl-tick--major { height: 11px; background: rgba(229,216,191,.6); }
+.tl-tick { position: absolute; top: 0; width: 1px; height: 6px; background: rgba(36,21,15,.3); }
+.tl-tick--major { height: 11px; background: rgba(36,21,15,.6); }
 .tl-tick b {
   position: absolute;
   top: 13px;
@@ -244,7 +245,7 @@
   transform: translateX(-50%);
   font: 400 13px/1 'Antonio', sans-serif;
   letter-spacing: .12em;
-  color: #E5D8BF;
+  color: #3B2A1F;
 }
 
 .tl-marker { position: absolute; width: 150px; height: 30px; }
@@ -255,10 +256,11 @@
   width: 100%;
   height: 30px;
   padding: 0 10px;
-  background: #3A2419;
+  background: #FBF7EF;
   border: 0;
-  border-left: 2px solid #B08A48;
-  color: #E5D8BF;
+  border-left: 3px solid #B08A48;
+  box-shadow: 0 1px 3px rgba(36,21,15,.16);
+  color: #3B2A1F;
   font: 400 12.5px/30px 'Work Sans', sans-serif;
   text-align: left;
   white-space: nowrap;
@@ -267,19 +269,19 @@
   cursor: pointer;
   transition: background .2s, color .2s;
 }
-.tl-flag:hover, .tl-flag:focus-visible { background: #4C3022; color: #F3E9D6; }
-.tl-mline { position: absolute; left: 0; top: 30px; width: 1px; background: rgba(176,138,72,.45); }
+.tl-flag:hover, .tl-flag:focus-visible { background: #FFFFFF; color: #24150F; }
+.tl-mline { position: absolute; left: 0; top: 30px; width: 1px; background: rgba(122,90,38,.45); }
 .tl-span {
   position: absolute;
   left: 0;
   top: 30px;
   height: 4px;
-  background: rgba(176,138,72,.55);
+  background: rgba(176,138,72,.6);
 }
 .tl-marker.is-active { z-index: 2; }
-.tl-marker.is-active .tl-flag { background: #E8DF7A; color: #24150F; border-left-color: #24150F; }
-.tl-marker.is-active .tl-mline { background: #E8DF7A; width: 2px; }
-.tl-marker.is-active .tl-span { background: #E8DF7A; }
+.tl-marker.is-active .tl-flag { background: #24150F; color: #E8DF7A; border-left-color: #E8DF7A; }
+.tl-marker.is-active .tl-mline { background: #24150F; width: 2px; }
+.tl-marker.is-active .tl-span { background: #B08A48; }
 
 .tl-zoom {
   position: absolute;
@@ -295,12 +297,12 @@
   height: 32px;
   border-radius: 50%;
   border: 1px solid #B08A48;
-  background: rgba(36,21,15,.85);
-  color: #E8DF7A;
+  background: #FBF7EF;
+  color: #24150F;
   font: 400 20px/1 'Work Sans', sans-serif;
   cursor: pointer;
 }
-.tl-zoom button:hover:not(:disabled) { background: #E8DF7A; color: #24150F; }
+.tl-zoom button:hover:not(:disabled) { background: #24150F; color: #E8DF7A; }
 .tl-zoom button:disabled { opacity: .35; cursor: default; }
 
 .tl-hint {
