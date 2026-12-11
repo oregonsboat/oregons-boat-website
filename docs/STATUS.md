@@ -46,7 +46,7 @@ Everything below is **live** and verified, unless it's marked otherwise.
    - An email lock (Cloudflare Access) on the preview site.
    - Matching the homepage side menu (Antonio 600) to the lighter top menu (Antonio 400). The owner chose a lighter top menu and left the side menu as it is.
    - A pre-1970 photo appeal on the Share page. The owner removed it from the opening paragraph; it could go elsewhere if they want it.
-4. **Archive dependencies:** GitHub reports 60 Dependabot alerts on the archive repo (2 critical, 41 high). Not looked into yet.
+4. **Archive dependencies (updated 2026-12-11, live):** express deps, multer 2.5 and sharp 0.35.6 updated; Node pinned to 22.x. sqlite3 stays on 5.1.7 because 6.0.1's prebuilt binary fails on Render (ERR_DLOPEN_FAILED). Remaining alerts are in sqlite3 5's install-time tools (node-gyp, tar), not the running server. Retry sqlite3 6.x when a newer release is out.
 5. **Not verified live:** the archive curator's "Download original" button for full-resolution files.
 
 ## Decisions the owner has made (don't undo without asking)
