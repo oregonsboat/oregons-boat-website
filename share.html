@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHARE YOUR HISTORY — OREGON'S BOAT</title>
+  <meta name="description" content="Have drift boat photographs, letters, logbooks, plans or stories? Share them with Oregon's Boat and help preserve the history of the McKenzie River drift boat.">
+  <link rel="canonical" href="https://oregonsboat.org/share.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/share.css">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oregonsboat.org/share.html">
+  <meta property="og:title" content="Share Your History — Oregon's Boat">
+  <meta property="og:description" content="Have drift boat photographs, letters, logbooks, plans or stories? Share them with Oregon's Boat and help preserve the history of the McKenzie River drift boat.">
+  <meta property="og:image" content="https://oregonsboat.org/assets/Prince_Helfrich_trip.jpg">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://oregonsboat.org/share.html">
+  <meta name="twitter:title" content="Share Your History — Oregon's Boat">
+  <meta name="twitter:description" content="Have drift boat photographs, letters, logbooks, plans or stories? Share them with Oregon's Boat and help preserve the history of the McKenzie River drift boat.">
+  <meta name="twitter:image" content="https://oregonsboat.org/assets/Prince_Helfrich_trip.jpg">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo-link">
+        <img src="assets/Oregon_Boat_Title.png" alt="OREGON'S BOAT" class="logo-img" width="280" height="108">
+      </a>
+      <button class="burger-menu" aria-label="Toggle Menu">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </button>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="film.html" class="nav-link">The Film</a>
+        <a href="https://drift-boat-history-database.onrender.com/" class="nav-link">Archive</a>
+        <a href="share.html" class="nav-link">Timeline</a>
+        <a href="boatshow.html" class="nav-link">Boat Show</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="sh">
+    <div class="sh-wrap">
+      <p class="sh-eyebrow">Share your history</p>
+      <h1 class="sh-title">Help us preserve the story of Oregon’s boat.</h1>
+      <p class="sh-lede">Photographs, letters, logbooks, plans, a boat in the barn, or a story you heard on the river. Tell us a little about it and we’ll be in touch.</p>
+
+      <form id="shareForm" class="sh-card" novalidate>
+        <div class="sh-row">
+          <label class="sh-field"><span>Name</span><input name="name" type="text" autocomplete="name" required></label>
+          <label class="sh-field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label class="sh-field"><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel"></label>
+
+        <fieldset class="sh-field">
+          <legend>What do you have?</legend>
+          <div class="sh-chips">
+            <label><input type="checkbox" name="what" value="Photographs"><span>Photographs</span></label>
+            <label><input type="checkbox" name="what" value="Letters or documents"><span>Letters or documents</span></label>
+            <label><input type="checkbox" name="what" value="Logbooks"><span>Logbooks</span></label>
+            <label><input type="checkbox" name="what" value="Boat plans"><span>Boat plans</span></label>
+            <label><input type="checkbox" name="what" value="A boat"><span>A boat</span></label>
+            <label><input type="checkbox" name="what" value="A story"><span>A story</span></label>
+          </div>
+        </fieldset>
+
+        <div class="sh-row">
+          <label class="sh-field"><span>About when? <em>optional</em></span><input name="when" type="text" placeholder="e.g. 1940s"></label>
+          <label class="sh-field"><span>People, boats or places <em>optional</em></span><input name="who" type="text" placeholder="e.g. Prince Helfrich, Deschutes"></label>
+        </div>
+
+        <label class="sh-field"><span>Tell us about it</span><textarea name="story" rows="5" required></textarea></label>
+
+        <p class="sh-error" id="shError" role="alert" hidden>Please add your name, a valid email and a few words about what you have.</p>
+        <button type="submit" class="sh-submit">Continue to email</button>
+        <p class="sh-note">This opens your email app with your message ready to send to <strong>oregonsboat@gmail.com</strong>.</p>
+      </form>
+
+      <div class="sh-card sh-done" id="shDone" hidden>
+        <h2>Almost there.</h2>
+        <p>Your email app should now be open with your message ready. Just press <strong>Send</strong>.</p>
+        <p class="sh-muted">Didn’t open? Copy your message and email it to <strong>oregonsboat@gmail.com</strong>.</p>
+        <div class="sh-actions">
+          <button type="button" class="sh-submit" id="shCopy">Copy message</button>
+          <button type="button" class="sh-link" id="shBack">Edit message</button>
+        </div>
+      </div>
+
+      <p class="sh-alt">Prefer to talk? Text Randy Dersham at <a href="sms:+15412853676">541 285 3676</a>.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-top-row">
+        <img src="assets/Oregon_Boat_Title.png" alt="OREGON'S BOAT Logo" class="footer-logo" width="280" height="108" loading="lazy" decoding="async">
+        <p class="footer-info">
+          OREGON’S BOAT is a 501(c)(3) nonprofit corporation organized for the benefit of the public with EIN# 92-2486892
+        </p>
+      </div>
+      <div class="footer-contact">
+        For a custom presentation for your organization, text Randy Dersham at <a href="sms:+15412853676">541 285 3676</a>
+      </div>
+      <a href="https://www.facebook.com/Eddyline.Entertainment" target="_blank" rel="noopener noreferrer" class="footer-facebook">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+        </svg>
+        <span>Follow on Facebook</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/share.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* Share Your History: clean, minimal form in the Oregon's Boat palette */
+.sh { background: #F4EEE3; padding: 72px 20px 88px; font-family: 'Work Sans', system-ui, -apple-system, sans-serif; color: #23160F; }
+.sh-wrap { max-width: 640px; margin: 0 auto; }
+.sh-eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #8A5A2B; }
+.sh-title { margin: 0 0 14px; font-family: 'Antonio', sans-serif; font-weight: 700; font-size: clamp(34px, 5vw, 48px); line-height: 1.08; color: #23160F; }
+.sh-lede { margin: 0 0 36px; font-size: 17px; line-height: 1.6; color: #5C493B; }
+
+.sh-card { background: #FFFDF8; border-radius: 18px; padding: 32px; box-shadow: 0 1px 2px rgba(36,21,15,.06), 0 12px 32px rgba(36,21,15,.08); }
+.sh-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.sh-field { display: block; margin: 0 0 20px; border: 0; padding: 0; min-width: 0; }
+.sh-field > span, .sh-field legend { display: block; margin: 0 0 8px; padding: 0; font-size: 14px; font-weight: 500; color: #3A2A1F; }
+.sh-field em { font-style: normal; font-weight: 400; color: #9A8676; margin-left: 4px; }
+.sh-field input[type=text], .sh-field input[type=email], .sh-field input[type=tel], .sh-field textarea {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: #23160F;
+  background: #F8F3EA; border: 1px solid transparent; border-radius: 12px; padding: 13px 14px;
+  transition: border-color .15s, background .15s, box-shadow .15s; -webkit-appearance: none; appearance: none;
+}
+.sh-field textarea { resize: vertical; min-height: 130px; line-height: 1.5; }
+.sh-field input::placeholder, .sh-field textarea::placeholder { color: #B3A393; }
+.sh-field input:focus, .sh-field textarea:focus { outline: none; background: #fff; border-color: #B08A48; box-shadow: 0 0 0 4px rgba(176,138,72,.18); }
+.sh-field .is-invalid { border-color: #A8452B; background: #fff; }
+
+.sh-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sh-chips label { position: relative; cursor: pointer; }
+.sh-chips input { position: absolute; opacity: 0; pointer-events: none; }
+.sh-chips span { display: inline-block; padding: 9px 15px; border-radius: 999px; font-size: 14px; background: #F8F3EA; color: #3A2A1F; border: 1px solid #E7DCCB; transition: all .15s; user-select: none; }
+.sh-chips label:hover span { border-color: #B08A48; }
+.sh-chips input:checked + span { background: #24150F; color: #E8DF7A; border-color: #24150F; }
+.sh-chips input:focus-visible + span { box-shadow: 0 0 0 4px rgba(176,138,72,.3); }
+
+.sh-error { margin: 0 0 14px; font-size: 14px; color: #A8452B; }
+.sh-submit { display: block; width: 100%; border: 0; border-radius: 12px; padding: 16px 20px; cursor: pointer;
+  background: #24150F; color: #E8DF7A; font-family: 'Antonio', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: .08em; text-transform: uppercase; transition: background .15s, transform .05s; }
+.sh-submit:hover { background: #3A2318; }
+.sh-submit:active { transform: scale(.99); }
+.sh-note { margin: 14px 0 0; font-size: 13px; text-align: center; color: #8C7A6B; }
+
+.sh-done { text-align: center; }
+.sh-done h2 { margin: 0 0 10px; font-family: 'Antonio', sans-serif; font-size: 32px; color: #23160F; }
+.sh-done p { margin: 0 0 10px; font-size: 16px; line-height: 1.6; color: #5C493B; }
+.sh-muted { font-size: 14px !important; color: #8C7A6B !important; }
+.sh-actions { margin-top: 22px; display: grid; gap: 10px; }
+.sh-link { border: 0; background: none; font: inherit; font-size: 15px; color: #8A5A2B; cursor: pointer; padding: 8px; }
+.sh-link:hover { text-decoration: underline; }
+
+.sh-alt { margin: 28px 0 0; text-align: center; font-size: 14px; color: #8C7A6B; }
+.sh-alt a { color: #6E2917; font-weight: 600; text-decoration: none; }
+
+@media (max-width: 600px) {
+  .sh { padding: 44px 16px 64px; }
+  .sh-card { padding: 22px 18px; border-radius: 16px; }
+  .sh-row { grid-template-columns: 1fr; }
+}
