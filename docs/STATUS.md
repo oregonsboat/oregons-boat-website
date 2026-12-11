@@ -30,6 +30,11 @@ Everything below is **live** and verified, unless it's marked otherwise.
 - Live and checked on 2026-12-11; the owner can now cancel or downgrade Vimeo (the site no longer uses it). Plan: YouTube channel for discovery (owner to decide whether the full film goes there; festival eligibility).
 - Media isn't edge-cached yet (`cf-cache-status: DYNAMIC`); fine within R2's free 10M reads/month, but a Cache Rule for media.oregonsboat.org would speed it up.
 
+## YouTube (2026-12-11)
+
+- Channel **Oregon's Boat**, handle **@OregonsBoat** (https://www.youtube.com/@OregonsBoat), created under oregonsboat@gmail.com. Trailer uploaded: https://youtu.be/KbPv5jRV2E8 (was still **Private** when checked on 2026-12-11; owner to switch it to Public). Thumbnails and channel picture were made for the owner in `~/Desktop/Oregons Boat YouTube thumbnails/`.
+- Footer now has "Watch on YouTube" next to Facebook (`.obf-socials` wrapper in `css/footer.css`). **The archive's copy of the footer (public/footer.css plus its footer HTML) hasn't been updated yet.**
+
 ## Open items (in rough priority order)
 
 1. **mckenziedriftboat.com transfer:** forwarding to oregonsboat.org already works through Cloudflare (re-checked 2026-12-11: 301 to oregonsboat.org). On 2026-12-11 the registry still showed `pendingTransfer` (registrar: Wild West Domains / GoDaddy). Confirm it now shows Cloudflare as registrar. If not, the owner can approve it under GoDaddy → Domains → Transfers → Transfer Out; it also completes on its own within 5 days. Once it arrives, ask the owner whether the registrant contact should be Oregon's Boat or themselves.

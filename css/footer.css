@@ -16,6 +16,7 @@ footer.ob-footer {
 .ob-footer .obf-bottom { display: flex; flex-wrap: wrap; gap: 10px 32px; justify-content: space-between; align-items: center; padding-top: 22px; }
 .ob-footer .obf-bottom p { margin: 0; color: #CDBB9C; }
 .ob-footer .obf-bottom a { color: #E5D8BF; text-decoration: none; white-space: nowrap; }
+.ob-footer .obf-socials { display: inline-flex; flex-wrap: wrap; gap: 10px 26px; }
 .ob-footer .obf-social { display: inline-flex; align-items: center; gap: 8px; }
 .ob-footer .obf-social svg { width: 18px; height: 18px; fill: currentColor; }
 @media (max-width: 700px) {
