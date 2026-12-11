@@ -993,7 +993,7 @@ button.video-banner-meta:active {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: var(--color-bg);
+    background-color: #24150F; /* mahogany drawer to match the header */
     flex-direction: column;
     padding: 3rem 2rem;
     gap: 1.5rem;
@@ -1004,12 +1004,12 @@ button.video-banner-meta:active {
     display: flex;
   }
   .nav-link {
-    color: var(--color-text); /* Dark sepia text in mobile drawer */
+    color: #E5D8BF; /* warm light text in the mahogany drawer */
     font-size: 1.5rem;
   }
   .nav-link:hover,
   .nav-link.active {
-    color: var(--color-primary); /* Wood bronze hover highlight */
+    color: #E8DF7A; /* gold highlight on the mahogany drawer */
   }
   .hero {
     min-height: 380px;
