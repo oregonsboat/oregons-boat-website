@@ -6,9 +6,9 @@ compatibility_date = "2026-11-01"
 
 [vars]
 MEDIA_BASE = "https://media.oregonsboat.org"
-# Filled in once Cloudflare Access (the editor's email login) is set up:
-ACCESS_TEAM_DOMAIN = ""
-ACCESS_AUD = ""
+# Cloudflare Access app "Timeline Editor" (oregonsboat.org/timeline/editor and /api/editor)
+ACCESS_TEAM_DOMAIN = "https://oregonsboat.cloudflareaccess.com"
+ACCESS_AUD = "9d35627ce02deccb7c4381645a1e5d3d2093b4e6fb10d00f1becde6443825848"
 
 [[d1_databases]]
 binding = "DB"
