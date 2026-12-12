@@ -100,14 +100,33 @@
   $('ed-list').addEventListener('click', (ev) => {
     const b = ev.target.closest('.ed-item');
     if (!b || b.dataset.id === selected) return;
-    if (!confirmLeave()) return;
-    select(b.dataset.id);
+    confirmLeave().then((ok) => { if (ok) select(b.dataset.id); });
   });
   $('ed-search').addEventListener('input', renderList);
-  $('ed-add').addEventListener('click', () => { if (confirmLeave()) select('new'); });
+  $('ed-add').addEventListener('click', () => { confirmLeave().then((ok) => { if (ok) select('new'); }); });
 
+  // The editor's own yes/no box (browser pop-ups are blocked in some browsers).
+  function ask(message, okLabel, danger) {
+    return new Promise((resolve) => {
+      const dlg = $('ed-ask');
+      $('ed-askmsg').textContent = message;
+      const ok = $('ed-askok');
+      ok.textContent = okLabel || 'OK';
+      ok.className = 'ed-btn ' + (danger ? 'ed-btn-dangerfill' : 'ed-btn-dark');
+      const done = (v) => {
+        ok.onclick = $('ed-askcancel').onclick = dlg.oncancel = null;
+        if (dlg.open) dlg.close();
+        resolve(v);
+      };
+      ok.onclick = () => done(true);
+      $('ed-askcancel').onclick = () => done(false);
+      dlg.oncancel = (ev) => { ev.preventDefault(); done(false); };
+      dlg.showModal();
+      ok.focus();
+    });
+  }
   function confirmLeave() {
-    return !dirty || window.confirm('You have changes that are not saved. Throw them away?');
+    return dirty ? ask('You have changes that are not saved. Throw them away?', 'Throw them away', true) : Promise.resolve(true);
   }
   window.addEventListener('beforeunload', (ev) => { if (dirty) { ev.preventDefault(); ev.returnValue = ''; } });
 
@@ -363,7 +382,7 @@
   $('ed-delete').addEventListener('click', async () => {
     const e = current();
     if (!e || busy) return;
-    if (!window.confirm('Delete “' + e.headline + '”?\n\nYou can bring it back later from History.')) return;
+    if (!(await ask('Delete “' + e.headline + '”?\n\nYou can bring it back later from History.', 'Delete event', true))) return;
     const next = clone(doc);
     next.events = next.events.filter((x) => x.id !== e.id);
     dirty = false;
@@ -381,8 +400,8 @@
   /* ---------- publish ---------- */
   $('ed-publish').addEventListener('click', async () => {
     if (busy || !unpublished) return;
-    if (dirty && !window.confirm('The event you are editing has unsaved changes, and they will not be published. Publish the saved changes anyway?')) return;
-    if (!window.confirm('Publish the timeline now? Visitors will see your saved changes within about a minute.')) return;
+    if (dirty && !(await ask('The event you are editing has unsaved changes, and they will not be published. Publish the saved changes anyway?', 'Publish saved changes'))) return;
+    if (!dirty && !(await ask('Publish the timeline now? Visitors will see your saved changes within about a minute.', 'Publish'))) return;
     busy = true;
     renderStatus();
     try {
@@ -420,8 +439,8 @@
   $('ed-hist').addEventListener('click', async (ev) => {
     const b = ev.target.closest('[data-restore]');
     if (!b || busy) return;
-    if (dirty && !window.confirm('You have unsaved changes in the form. Throw them away?')) return;
-    if (!window.confirm('Make this older version your working copy?\n\nVisitors won’t see it until you publish, and you can undo this from History too.')) return;
+    if (!(await ask((dirty ? 'Your unsaved changes in the form will be thrown away.\n\n' : '') +
+      'Make this older version your working copy?\n\nVisitors won’t see it until you publish, and you can undo this from History too.', 'Restore this version'))) return;
     busy = true;
     try {
       const res = await api('restore', { method: 'POST', headers: { 'Content-Type': 'application/json' },

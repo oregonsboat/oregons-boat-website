@@ -237,6 +237,13 @@ body.ed {
 .ed-preview .tl-stagewrap { --stage-h: 440px; }
 .ed-preview .tl-slide { padding: 26px 40px; gap: 36px; }
 
+/* Yes/no box */
+.ed-ask { width: min(520px, calc(100vw - 32px)); }
+.ed-askmsg { margin: 4px 0 22px; font-size: 16.5px; line-height: 1.55; white-space: pre-line; }
+.ed-askbtns { display: flex; justify-content: flex-end; gap: 10px; }
+.ed-btn-dangerfill { background: #9B2C1F; color: #fff; }
+.ed-btn-dangerfill:hover { filter: brightness(1.1); }
+
 /* History */
 .ed-dialog {
   width: min(720px, calc(100vw - 32px));
