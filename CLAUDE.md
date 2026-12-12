@@ -57,6 +57,7 @@ Cloudflare security (oregonsboat.org): AI training crawlers blocked (GPTBot, Cla
 | `share.html` + `css/share.css` + `js/share.js` | Share Your History form |
 | `cart.html` | Shop: Snipcart is **not configured** (placeholder key `YOUR_SNIPCART_API_KEY_HERE`); not linked from the menu |
 | `404.html` | Not-found page |
+| `curators.html` + `css/curators.css` | Curators page (noindex, not in the menu): note for non-curators pointing to Share Your History, buttons to the Timeline Editor and the archive's `/curator` portal. Linked as "Curators" at the end of the footer's nonprofit line |
 | `css/styles.css`, `js/main.js` | Shared styles and script for all pages except the homepage |
 | `css/footer.css` | The shared footer (see below) |
 | `phone_preview.html` | Old helper for previewing pages at phone size; not part of the public site navigation |
@@ -67,7 +68,7 @@ Cloudflare security (oregonsboat.org): AI training crawlers blocked (GPTBot, Cla
 - Fonts: **Antonio** (headings, menus), **Work Sans** (body), **Source Serif 4** italic (accents). Homepage loads them in its `<head>`; inner pages via the `@import` at the top of `css/styles.css`.
 - **Logo** (`assets/Oregon_Boat_Title.png`, 800×494) is a fixed logo: never stretch it; always `height:auto` or a matching width/height ratio.
 - **Top menu (inner pages):** Home · The Film · Archive · Timeline · Boat Show. Desktop: logo 76px tall, bar about 101px, links Antonio **20px, weight 400**, letter-spacing .16em, colour `#F3E9D6`; gold underline on the current page (`js/main.js` sets `.active`, working with clean URLs). Phone layout: burger menu with a mahogany drawer.
-- **Shared footer** (`<footer class="ob-footer">`, styled by `css/footer.css`): logo, links (The Film, Events, Research Archive, Timeline, Share Your History), the nonprofit line, "For a custom presentation for your organization, text Randy Dersham at 541 285 3676", Follow on Facebook. **The archive keeps an identical copy** (`public/footer.css` in the archive repo); change both together.
+- **Shared footer** (`<footer class="ob-footer">`, styled by `css/footer.css`): logo, links (The Film, Events, Research Archive, Timeline, Share Your History), the nonprofit line (ending with a "Curators" link), "For a custom presentation for your organization, text Randy Dersham at 541 285 3676", Follow on Facebook. **The archive keeps an identical copy** (`public/footer.css` in the archive repo); change both together.
 - When changing CSS/JS, bump the `?v=` number on the `<link>`/`<script>` tags so browsers fetch the new file.
 
 ## Contact and content rules

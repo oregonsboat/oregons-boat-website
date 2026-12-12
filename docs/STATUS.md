@@ -70,6 +70,10 @@ Steps 3–6 built on `redesign`, 2026-12-11 (tested locally: save, publish, add,
 - **Owner tested the preview editor 2026-12-11: sign-in, save, publish all worked** (preview data now has a "Test Change here" edit on the 1880 card; preview data is separate from production, so it doesn't matter). The editor uses its own confirm box because the Claude app's built-in browser auto-cancels `confirm()`.
 - Cloudflare Access: Zero Trust Free activated 2026-12-11 (team **oregonsboat**, https://oregonsboat.cloudflareaccess.com; billing method is the owner's personal PayPal, $0 plan). Pages "Preview access" enabled: the **whole preview site now needs an email-code login**; production and oregonsboat.org stay public. Preview app AUD is in `wrangler.toml` (env.preview). Preview policy "Cloudflare Pages Preview URLs" allows oregonsboat@gmail.com and the owner's personal Gmail (updated by the owner 2026-12-11). Production Access app **"Timeline Editor"** created by the owner 2026-12-11 for `oregonsboat.org/timeline/editor` and `oregonsboat.org/api/editor`, using the same policy (both owner emails); checked: both paths redirect to the login, `/timeline` stays public. Its AUD is in the production `[vars]` of `wrangler.toml`. `www.oregonsboat.org` is not covered by Access, so the editor page bounces www visitors to the apex (and the API refuses requests without a valid Access token anyway).
 
+## Curators page (on `redesign`, 2026-12-11, not live yet)
+
+`curators.html`: "Curator sign-in" page with a note for non-curators (points to Share Your History, since the site has no separate contact page) and buttons for the Timeline Editor and the archive curator portal. Footer on every page now ends the nonprofit line with "· Curators". The archive's matching footer change is committed on the archive repo's local branch **`curators-footer-link`** (not pushed); on "make it live", merge it into the archive's `main` and push, together with the site.
+
 ## Open items (in rough priority order)
 
 0. **Owner to-dos from 2026-12-11:**
