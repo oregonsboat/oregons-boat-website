@@ -91,7 +91,7 @@ Steps 3–6 built on `redesign`, 2026-12-11 (tested locally: save, publish, add,
    - Matching the homepage side menu (Antonio 600) to the lighter top menu (Antonio 400). The owner chose a lighter top menu and left the side menu as it is.
    - A pre-1970 photo appeal on the Share page. The owner removed it from the opening paragraph; it could go elsewhere if they want it.
 4. **Archive dependencies (updated 2026-12-11, live):** express deps, multer 2.5 and sharp 0.35.6 updated; Node pinned to 22.x. sqlite3 stays on 5.1.7 because 6.0.1's prebuilt binary fails on Render (ERR_DLOPEN_FAILED). Remaining alerts are in sqlite3 5's install-time tools (node-gyp, tar), not the running server. Retry sqlite3 6.x when a newer release is out.
-5. **Archive repo housekeeping:** GitHub still reported 27 Dependabot alerts (1 critical, 21 high) on the archive's main when pushing on 2026-12-11, more than the ~10 expected. Worth a look: check which packages they are in (many may be sqlite3 5's install-time tools).
+5. **Archive security alerts (live 2026-12-12, archive commit f160a3e):** npm `overrides` force tar 8.1.7 and @tootallnate/once 2.0.1 under sqlite3 5.1.7; Render deploy succeeded on Node 22 and `/`, `/api/archive` (6 items), `/curator` (login) verified. Dependabot is down from 27 open alerts to **1 moderate** (glob, inside sqlite3 5's build helpers; can't be updated without breaking them; not used at runtime). It should clear when sqlite3 can be upgraded.
 6. **Not verified live:** the archive curator's "Download original" button for full-resolution files.
 
 ## Decisions the owner has made (don't undo without asking)
