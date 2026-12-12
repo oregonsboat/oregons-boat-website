@@ -32,7 +32,7 @@ Everything below is **live** and verified, unless it's marked otherwise.
 - Live and checked on 2026-12-11. The site no longer uses Vimeo. YouTube is for discovery only; the site never embeds YouTube.
 - R2's billing method is the owner's personal PayPal (flagged to them; free tier, so no charges expected).
 - 2026-12-11 later: film.html structured data got `sameAs` links to the YouTube film, trailer and channel (live, verified).
-- Media isn't edge-cached yet (`cf-cache-status: DYNAMIC`); fine within R2's free 10M reads/month, but a Cache Rule for media.oregonsboat.org would speed it up.
+- Media is edge-cached by the Cache Rule "Cache film video" (added 2026-12-12).
 
 ## YouTube (2026-12-11)
 
@@ -82,7 +82,7 @@ Owner asked for a check-up, then for all of it to be done, then said "make it li
 
 - **Site:** award badges resized to 400px (8 files, 1.5 MB to about 410 KB); homepage tile photos trimmed (`godfrey.webp` 630 KB replaced by `godfrey.jpg` 253 KB; `shutterstock_boat.jpg` 652 to 361 KB). New `_headers` (HSTS 1 year, X-Frame-Options/frame-ancestors, Permissions-Policy). All pages use one identical Google Fonts URL (side effect: the Film page quote now really uses Source Serif 4 instead of falling back to Georgia). Removed `cart.html`, `phone_preview.html`, `AGENT_INSTRUCTIONS.md`, unused `laurel_odff_winner_color.jpg`; `/cart` and `/phone_preview` redirect home; cart removed from sitemap. Checked locally with `wrangler pages dev` (headers, redirects, all pages 200, fonts load, no console errors). The preview site itself needs the Access login, so it wasn't checked there.
 - **Archive:** visitors' `/api/archive` now returns only the six newest pictures with title and path (all the coming soon page uses); `/api/archive/:id` is curators-only; 10 wrong passwords from one IP lock it out for 15 minutes (429); constant-time password compare; non-GET requests with a foreign `Origin` get 403; safety headers; `cors` package removed; footer.css font URL matched. Tested locally on a scratch data copy with test-only credentials: all of the above behave as intended.
-- **Video cache rule:** owner to add it in the Cloudflare dashboard (steps given in chat 2026-12-12): Caching → Cache Rules, hostname `media.oregonsboat.org`, eligible for cache, Edge TTL 1 month. If the film files are ever replaced, purge the cache.
+- **Video cache rule (done by the owner 2026-12-12, verified: second request is `cf-cache-status: HIT`)**: Caching → Cache Rules, hostname `media.oregonsboat.org`, eligible for cache, Edge TTL 1 month. If the film files are ever replaced, purge the cache.
 - **Left as is, on purpose:** the top menu is still copied into each page, and the footer still exists in both repos. Sharing them would need a build step or JavaScript-inserted menus (slower, worse for search engines); not worth it for a site this size.
 
 ## Open items (in rough priority order)
@@ -91,7 +91,6 @@ Owner asked for a check-up, then for all of it to be done, then said "make it li
    - Cancel Vimeo, after playing the film once on oregonsboat.org/film themselves.
    - Confirm the act start times above.
    - Optional: paste "Watch the full documentary: https://youtu.be/vzS5Yr8r9KI" at the top of the trailer's YouTube description.
-   - Add the Cloudflare Cache Rule for media.oregonsboat.org (steps in "Speed and safety pass").
    - Close the Flickr account once happy with the new timeline (all photos are now in R2).
    - The Knight Lab Google Sheet is no longer used: keep as a backup or delete.
    - Upload the missing 1931 Guides Association photo through the Timeline Editor if found.
