@@ -76,6 +76,15 @@ Steps 3–6 built on `redesign`, 2026-12-11 (tested locally: save, publish, add,
 
 `curators.html` (oregonsboat.org/curators, noindex, not in the menu): "Curator sign-in" with a note for non-curators pointing to Share Your History (the site has no separate contact page), and buttons for the Timeline Editor and the archive's `/curator` portal. Every footer ends the nonprofit line with "· Curators", on oregonsboat.org and on the archive (archive commit 8a403e4, live). Verified on all main pages, the 404 page and the archive's coming soon page.
 
+## One curator sign-in on subdomains (IN PROGRESS, not live)
+
+Owner's request: Timeline Editor at **timeline.oregonsboat.org**, archive at **archive.oregonsboat.org**, one email-code sign-in (Cloudflare Access) for both, curators = oregonsboat@gmail.com, randy.dersham@gmail.com, more added later by email. The owner chose the email code (no passwords, so no "forgot password" needed), wants the Access login page restyled in Oregon's Boat colours and **no "Sign in with Cloudflare" option** (only email code). The public timeline stays at oregonsboat.org/timeline.
+
+- Site (`redesign`): `functions/index.js` serves the editor at `/` on timeline.oregonsboat.org; `functions/timeline/editor.js` sends oregonsboat.org/timeline/editor there (preview hosts keep their own editor); all Archive links now point to https://archive.oregonsboat.org/; Curators page buttons updated. Tested locally.
+- Archive (local branch `email-login`, not pushed): Basic auth password and lockout removed; curator routes verify the Access token (cookie `CF_Authorization` or `Cf-Access-Jwt-Assertion`) against team oregonsboat.cloudflareaccess.com and `ACCESS_AUD`; onrender.com redirects to archive.oregonsboat.org. Tested locally with a stand-in key server (good/forged/expired/wrong-audience/wrong-issuer tokens). **Needs the Research Archive app's AUD** before going live.
+- Owner dashboard steps (given in chat): restyle login page, One-time PIN only on each app, reusable policy "Curators", add timeline.oregonsboat.org to the Timeline Editor app, new app "Research Archive" (archive.oregonsboat.org paths curator, archive, item), Pages custom domain timeline.oregonsboat.org, Render custom domain archive.oregonsboat.org + Cloudflare CNAME (DNS only until Render verifies, then proxied).
+- Go-live order: archive first (with AUD), check sign-in; then site `main`. Afterwards ADMIN_USER/ADMIN_PASS in Render are unused and can be deleted.
+
 ## Speed and safety pass (2026-12-12, later session): LIVE, verified
 
 Owner asked for a check-up, then for all of it to be done, then said "make it live". Site live at 075a304; archive live at 367a21f. Checked live: safety headers on both, all site pages 200, `/cart` and `/phone_preview` redirect home, editor still behind Access, archive `/api/archive` returns only 6 items with title/type/path, `/api/archive/6` 404 for visitors, `/curator` asks for login, coming soon strip shows its 6 pictures. Not tested live: the owner's own curator login after the change (tested locally) and the login lockout (tested locally only).
