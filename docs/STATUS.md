@@ -1,6 +1,6 @@
 # Oregon's Boat: project status and handoff
 
-Last updated: **2026-12-11**, end of session: Film page redesign, self-hosted video, YouTube channel with trailer and full film, archive footer and security updates. Before that: 2026-12-10, the session that moved everything to Cloudflare and launched the new site. Rules and architecture are in [../CLAUDE.md](../CLAUDE.md).
+Last updated: **2026-12-12**, end of session: new Cloudflare timeline and Timeline Editor (replacing Knight Lab, Flickr and the Google Sheet), Curators page and footer link, archive security fix (27 alerts down to 1). Before that, 2026-12-11: Film page redesign, self-hosted video, YouTube channel, archive footer and dependency updates. 2026-12-10: the move to Cloudflare and the new site launch. Rules and architecture are in [../CLAUDE.md](../CLAUDE.md).
 
 ## Where things stand
 
@@ -10,7 +10,9 @@ Everything below is **live** and verified, unless it's marked otherwise.
   - homepage
   - The Film page, with the awards section
   - festival page (April 24, 2027)
-  - Timeline
+  - Timeline (our own, data in Cloudflare D1, photos in R2; see "Timeline rebuild")
+  - Timeline Editor at /timeline/editor (email-code login via Cloudflare Access)
+  - Curators page at /curators (linked from the footer)
   - Share Your History form
   - 404 page
 - **Navigation:** slim mahogany top bar on inner pages (76px logo, 20px regular-weight links, gold underline on the current page). Shared footer on every page.
@@ -81,6 +83,10 @@ Steps 3–6 built on `redesign`, 2026-12-11 (tested locally: save, publish, add,
    - Confirm the act start times above.
    - Optional: paste "Watch the full documentary: https://youtu.be/vzS5Yr8r9KI" at the top of the trailer's YouTube description.
    - Optional (Claude can do it): a Cloudflare Cache Rule for media.oregonsboat.org.
+   - Close the Flickr account once happy with the new timeline (all photos are now in R2).
+   - The Knight Lab Google Sheet is no longer used: keep as a backup or delete.
+   - Upload the missing 1931 Guides Association photo through the Timeline Editor if found.
+   - Make real timeline edits only at oregonsboat.org/timeline/editor (the preview editor has separate data).
 1. **mckenziedriftboat.com transfer:** forwarding to oregonsboat.org already works through Cloudflare (re-checked 2026-12-11: 301 to oregonsboat.org). On 2026-12-11 the registry still showed `pendingTransfer` (registrar: Wild West Domains / GoDaddy). Confirm it now shows Cloudflare as registrar. If not, the owner can approve it under GoDaddy → Domains → Transfers → Transfer Out; it also completes on its own within 5 days. Once it arrives, ask the owner whether the registrant contact should be Oregon's Boat or themselves.
 2. **Delete the old Netlify site:** it has been replaced by Cloudflare Pages. Walk the owner through deleting it (Netlify dashboard → site → Site configuration → Delete site) once they're comfortable everything works.
 3. **Ideas offered but not decided:**
@@ -90,7 +96,7 @@ Steps 3–6 built on `redesign`, 2026-12-11 (tested locally: save, publish, add,
    - An email lock (Cloudflare Access) on the preview site.
    - Matching the homepage side menu (Antonio 600) to the lighter top menu (Antonio 400). The owner chose a lighter top menu and left the side menu as it is.
    - A pre-1970 photo appeal on the Share page. The owner removed it from the opening paragraph; it could go elsewhere if they want it.
-4. **Archive dependencies (updated 2026-12-11, live):** express deps, multer 2.5 and sharp 0.35.6 updated; Node pinned to 22.x. sqlite3 stays on 5.1.7 because 6.0.1's prebuilt binary fails on Render (ERR_DLOPEN_FAILED). Remaining alerts are in sqlite3 5's install-time tools (node-gyp, tar), not the running server. Retry sqlite3 6.x when a newer release is out.
+4. **Archive dependencies (updated 2026-12-11, live):** express deps, multer 2.5 and sharp 0.35.6 updated; Node pinned to 22.x. sqlite3 stays on 5.1.7 because 6.0.1's prebuilt binary fails on Render (ERR_DLOPEN_FAILED). Retry sqlite3 6.x when a newer release is out; when it works on Render, the `overrides` in package.json (item 5) can probably be removed.
 5. **Archive security alerts (live 2026-12-12, archive commit f160a3e):** npm `overrides` force tar 8.1.7 and @tootallnate/once 2.0.1 under sqlite3 5.1.7; Render deploy succeeded on Node 22 and `/`, `/api/archive` (6 items), `/curator` (login) verified. Dependabot is down from 27 open alerts to **1 moderate** (glob, inside sqlite3 5's build helpers; can't be updated without breaking them; not used at runtime). It should clear when sqlite3 can be upgraded.
 6. **Not verified live:** the archive curator's "Download original" button for full-resolution files.
 
