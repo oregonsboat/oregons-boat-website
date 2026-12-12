@@ -76,13 +76,22 @@ Steps 3–6 built on `redesign`, 2026-12-11 (tested locally: save, publish, add,
 
 `curators.html` (oregonsboat.org/curators, noindex, not in the menu): "Curator sign-in" with a note for non-curators pointing to Share Your History (the site has no separate contact page), and buttons for the Timeline Editor and the archive's `/curator` portal. Every footer ends the nonprofit line with "· Curators", on oregonsboat.org and on the archive (archive commit 8a403e4, live). Verified on all main pages, the 404 page and the archive's coming soon page.
 
+## Speed and safety pass (2026-12-12, later session): NOT LIVE YET
+
+Owner asked for a check-up, then for all of it to be done. Waiting for "make it live" on both parts.
+
+- **Site** (`redesign` at 2ee02ba, not on `main` yet): award badges resized to 400px (8 files, 1.5 MB to about 410 KB); homepage tile photos trimmed (`godfrey.webp` 630 KB replaced by `godfrey.jpg` 253 KB; `shutterstock_boat.jpg` 652 to 361 KB). New `_headers` (HSTS 1 year, X-Frame-Options/frame-ancestors, Permissions-Policy). All pages use one identical Google Fonts URL (side effect: the Film page quote now really uses Source Serif 4 instead of falling back to Georgia). Removed `cart.html`, `phone_preview.html`, `AGENT_INSTRUCTIONS.md`, unused `laurel_odff_winner_color.jpg`; `/cart` and `/phone_preview` redirect home; cart removed from sitemap. Checked locally with `wrangler pages dev` (headers, redirects, all pages 200, fonts load, no console errors). The preview site itself needs the Access login, so it wasn't checked there.
+- **Archive** (local branch `hardening` at 367a21f, not pushed; Render deploys only `main`): visitors' `/api/archive` now returns only the six newest pictures with title and path (all the coming soon page uses); `/api/archive/:id` is curators-only; 10 wrong passwords from one IP lock it out for 15 minutes (429); constant-time password compare; non-GET requests with a foreign `Origin` get 403; safety headers; `cors` package removed; footer.css font URL matched. Tested locally on a scratch data copy with test-only credentials: all of the above behave as intended. To go live: `git checkout main && git merge --ff-only hardening && git push origin main`, then watch the Render deploy and check `/`, `/api/archive`, `/curator`.
+- **Video cache rule:** owner to add it in the Cloudflare dashboard (steps given in chat 2026-12-12): Caching → Cache Rules, hostname `media.oregonsboat.org`, eligible for cache, Edge TTL 1 month. If the film files are ever replaced, purge the cache.
+- **Left as is, on purpose:** the top menu is still copied into each page, and the footer still exists in both repos. Sharing them would need a build step or JavaScript-inserted menus (slower, worse for search engines); not worth it for a site this size.
+
 ## Open items (in rough priority order)
 
 0. **Owner to-dos from 2026-12-11:**
    - Cancel Vimeo, after playing the film once on oregonsboat.org/film themselves.
    - Confirm the act start times above.
    - Optional: paste "Watch the full documentary: https://youtu.be/vzS5Yr8r9KI" at the top of the trailer's YouTube description.
-   - Optional (Claude can do it): a Cloudflare Cache Rule for media.oregonsboat.org.
+   - Add the Cloudflare Cache Rule for media.oregonsboat.org (steps in "Speed and safety pass").
    - Close the Flickr account once happy with the new timeline (all photos are now in R2).
    - The Knight Lab Google Sheet is no longer used: keep as a backup or delete.
    - Upload the missing 1931 Guides Association photo through the Timeline Editor if found.
@@ -90,10 +99,9 @@ Steps 3–6 built on `redesign`, 2026-12-11 (tested locally: save, publish, add,
 1. **mckenziedriftboat.com transfer:** forwarding to oregonsboat.org already works through Cloudflare (re-checked 2026-12-11: 301 to oregonsboat.org). On 2026-12-11 the registry still showed `pendingTransfer` (registrar: Wild West Domains / GoDaddy). Confirm it now shows Cloudflare as registrar. If not, the owner can approve it under GoDaddy → Domains → Transfers → Transfer Out; it also completes on its own within 5 days. Once it arrives, ask the owner whether the registrant contact should be Oregon's Boat or themselves.
 2. **Delete the old Netlify site:** it has been replaced by Cloudflare Pages. Walk the owner through deleting it (Netlify dashboard → site → Site configuration → Delete site) once they're comfortable everything works.
 3. **Ideas offered but not decided:**
-   - Shop/Donate: Snipcart isn't configured, and `cart.html` isn't linked from the menu.
+   - Shop/Donate: the unused Snipcart `cart.html` was removed in the speed and safety pass (it's in git history if wanted).
    - A people page for each builder and guide, linked to archive records.
    - Moving the archive to Cloudflare (D1 + R2) at archive.oregonsboat.org, instead of the Render address.
-   - An email lock (Cloudflare Access) on the preview site.
    - Matching the homepage side menu (Antonio 600) to the lighter top menu (Antonio 400). The owner chose a lighter top menu and left the side menu as it is.
    - A pre-1970 photo appeal on the Share page. The owner removed it from the opening paragraph; it could go elsewhere if they want it.
 4. **Archive dependencies (updated 2026-12-11, live):** express deps, multer 2.5 and sharp 0.35.6 updated; Node pinned to 22.x. sqlite3 stays on 5.1.7 because 6.0.1's prebuilt binary fails on Render (ERR_DLOPEN_FAILED). Retry sqlite3 6.x when a newer release is out; when it works on Render, the `overrides` in package.json (item 5) can probably be removed.

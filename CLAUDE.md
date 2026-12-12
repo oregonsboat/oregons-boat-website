@@ -9,7 +9,7 @@ Current state, open items and history: [docs/STATUS.md](docs/STATUS.md). Read it
 ## The two most important rules
 
 1. **Pushing `main` publishes to the live site.** Only push `main` when the owner says **"make it live"** (or clearly equivalent).
-2. **Preview freely on the `redesign` branch.** The owner granted standing permission to commit and push `redesign` at any time. Every push builds a private preview at **https://redesign.oregons-boat.pages.dev** (served with `noindex`). Show changes there, then wait for "make it live".
+2. **Preview freely on the `redesign` branch.** The owner granted standing permission to commit and push `redesign` at any time. Every push builds a private preview at **https://redesign.oregons-boat.pages.dev** (served with `noindex`, behind a Cloudflare Access email-code login, so test locally with `wrangler pages dev` when you can't sign in). Show changes there, then wait for "make it live".
 
 Workflow that has worked well:
 ```
@@ -27,7 +27,8 @@ Ignore the old "Netlify credit" rule found in older notes: the site no longer us
 ## Hosting
 
 - **Cloudflare Pages** project `oregons-boat` (account owned by Oregon's Boat), connected to GitHub repo **oregonsboat/oregons-boat-website**. Production branch `main`; no build step; output directory is the repo root, so **every committed file is publicly served**.
-- `_redirects` keeps internal files (this file, `docs/`, `README.md`, `wrangler.toml`, `lib/`, `functions/`, `schema/`, etc.) off the public site, and sends the retired `/awards.html` to `/film.html#awards`. Add new internal files there too.
+- `_redirects` keeps internal files (this file, `docs/`, `README.md`, `wrangler.toml`, `lib/`, `functions/`, `schema/`, etc.) off the public site, and sends the retired `/awards.html` to `/film.html#awards` (and the removed `/cart`, `/phone_preview` to `/`). Add new internal files there too.
+- `_headers` adds browser safety headers to every static page (HSTS, frame protection, permissions policy). Pages Functions set their own headers.
 - Cloudflare Pages strips `.html` with a 308 (e.g. `/film.html` to `/film`). `404.html` is served for unknown paths.
 - Ignore the remote branch `cloudflare/workers-autoconfig`; it came from an abandoned setup attempt.
 
@@ -41,7 +42,7 @@ Ignore the old "Netlify credit" rule found in older notes: the site no longer us
 
 No email is hosted on any of these domains. The organization's email is **oregonsboat@gmail.com**.
 
-Cloudflare security (oregonsboat.org): AI training crawlers blocked (GPTBot, ClaudeBot, CCBot get 403), managed robots.txt with `ai-train=no`, AI Labyrinth on. **Keep Bot Fight Mode OFF** (it would block Snipcart's crawler for the cart page).
+Cloudflare security (oregonsboat.org): AI training crawlers blocked (GPTBot, ClaudeBot, CCBot get 403), managed robots.txt with `ai-train=no`, AI Labyrinth on. **Keep Bot Fight Mode OFF** (owner's decision; it was originally for Snipcart's crawler, and the cart page has since been removed, so ask the owner before revisiting).
 
 ## Site map
 
@@ -55,17 +56,16 @@ Cloudflare security (oregonsboat.org): AI training crawlers blocked (GPTBot, Cla
 | `functions/api/` + `lib/timeline/` | Pages Functions: `/api/timeline` (public, published version) and `/api/editor/*` (editors only; verifies the Access token) |
 | `wrangler.toml` | Pages bindings: D1 `oregonsboat-timeline` (production) / `oregonsboat-timeline-preview` (all preview branches), R2 `oregonsboat-media`. Schema in `schema/timeline.sql` |
 | `share.html` + `css/share.css` + `js/share.js` | Share Your History form |
-| `cart.html` | Shop: Snipcart is **not configured** (placeholder key `YOUR_SNIPCART_API_KEY_HERE`); not linked from the menu |
 | `404.html` | Not-found page |
 | `curators.html` + `css/curators.css` | Curators page (noindex, not in the menu): note for non-curators pointing to Share Your History, buttons to the Timeline Editor and the archive's `/curator` portal. Linked as "Curators" at the end of the footer's nonprofit line |
 | `css/styles.css`, `js/main.js` | Shared styles and script for all pages except the homepage |
 | `css/footer.css` | The shared footer (see below) |
-| `phone_preview.html` | Old helper for previewing pages at phone size; not part of the public site navigation |
 
 ## Design system
 
 - Palette: mahogany `#24150F` / `#2F1C14`, gold `#E8DF7A`, brass `#B08A48`, cream paper `#F4EEE3`, light text `#F3E9D6` / `#E5D8BF`.
-- Fonts: **Antonio** (headings, menus), **Work Sans** (body), **Source Serif 4** italic (accents). Homepage loads them in its `<head>`; inner pages via the `@import` at the top of `css/styles.css`.
+- Fonts: **Antonio** (headings, menus), **Poppins** (inner-page body text), **Work Sans** (homepage, Share, Curators, footer), **Source Serif 4** (accents). Every page, `css/styles.css` and `css/footer.css` (and the archive's footer.css) use the **same single Google Fonts URL**, so it is fetched once and cached across pages. If you need a new weight, add it to that one URL everywhere.
+- **Images:** keep them about 2× their displayed size (award badges are 400px; homepage tiles 1200–1920px wide, JPEG quality ~60).
 - **Logo** (`assets/Oregon_Boat_Title.png`, 800×494) is a fixed logo: never stretch it; always `height:auto` or a matching width/height ratio.
 - **Top menu (inner pages):** Home · The Film · Archive · Timeline · Boat Show. Desktop: logo 76px tall, bar about 101px, links Antonio **20px, weight 400**, letter-spacing .16em, colour `#F3E9D6`; gold underline on the current page (`js/main.js` sets `.active`, working with clean URLs). Phone layout: burger menu with a mahogany drawer.
 - **Shared footer** (`<footer class="ob-footer">`, styled by `css/footer.css`): logo, links (The Film, Events, Research Archive, Timeline, Share Your History), the nonprofit line (ending with a "Curators" link), "For a custom presentation for your organization, text Randy Dersham at 541 285 3676", Follow on Facebook. **The archive keeps an identical copy** (`public/footer.css` in the archive repo); change both together.
