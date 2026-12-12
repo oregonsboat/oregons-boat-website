@@ -2,11 +2,12 @@
 /awards /film.html#awards 301
 /CLAUDE.md / 301
 /README.md / 301
-/AGENT_INSTRUCTIONS.md / 301
 /docs/* / 301
 /scripts/* / 301
 /phone_preview.html / 301
 /phone_preview / 301
+/cart.html / 301
+/cart / 301
 /wrangler.toml / 301
 /lib/* / 301
 /functions/* / 301
