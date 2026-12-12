@@ -37,7 +37,11 @@ Everything below is **live** and verified, unless it's marked otherwise.
 - Channel **Oregon's Boat**, handle **@OregonsBoat** (https://www.youtube.com/@OregonsBoat), created under oregonsboat@gmail.com. Trailer uploaded: https://youtu.be/KbPv5jRV2E8 (Public since 2026-12-11; the " -" in its title is fine, owner chose to keep it). Full film: https://youtu.be/vzS5Yr8r9KI (Public, uploaded 2026-12-11; embedding turned on by the owner 2026-12-11, verified). Both are linked from film.html structured data (sameAs). Thumbnails and channel picture were made for the owner in `~/Desktop/Oregons Boat YouTube thumbnails/`.
 - Footer now has "Watch on YouTube" next to Facebook (`.obf-socials` wrapper in `css/footer.css`). The archive's copy (public/footer.css, coming-soon.html, archive.html) got the same change; live and verified 2026-12-11.
 
-## Timeline rebuild (started 2026-12-11, in progress on `redesign`)
+## Timeline rebuild (LIVE since 2026-12-11)
+
+**Live and verified 2026-12-11** (main at 6c34ea6): oregonsboat.org/timeline uses the new timeline and reads `/api/timeline` from the production D1 (version 1, the 24 imported events); `/timeline/editor` and `/api/editor` redirect to the Access login; internal files still hidden. Real edits happen at **oregonsboat.org/timeline/editor**; the preview editor has its own separate data.
+
+Remaining for the owner: close Flickr when happy; the Knight Lab Google Sheet is no longer used (keep as backup or delete); upload the missing 1931 Guides Association photo through the editor. `data/timeline.json` is only a fallback copy and goes stale after edits; fine to remove later.
 
 Goal: replace the Knight Lab TimelineJS embed (Google Sheet `1NgeLcnii5yswnkFsvMFv7q6j5-7_adkcOUPk4tuPmr4` + Flickr photos) with our own timeline and an editor, content stored on Cloudflare (D1 for events, R2 `oregonsboat-media` for photos, Cloudflare Access email login for the editor).
 
