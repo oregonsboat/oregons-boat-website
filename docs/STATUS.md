@@ -70,9 +70,9 @@ Steps 3–6 built on `redesign`, 2026-12-11 (tested locally: save, publish, add,
 - **Owner tested the preview editor 2026-12-11: sign-in, save, publish all worked** (preview data now has a "Test Change here" edit on the 1880 card; preview data is separate from production, so it doesn't matter). The editor uses its own confirm box because the Claude app's built-in browser auto-cancels `confirm()`.
 - Cloudflare Access: Zero Trust Free activated 2026-12-11 (team **oregonsboat**, https://oregonsboat.cloudflareaccess.com; billing method is the owner's personal PayPal, $0 plan). Pages "Preview access" enabled: the **whole preview site now needs an email-code login**; production and oregonsboat.org stay public. Preview app AUD is in `wrangler.toml` (env.preview). Preview policy "Cloudflare Pages Preview URLs" allows oregonsboat@gmail.com and the owner's personal Gmail (updated by the owner 2026-12-11). Production Access app **"Timeline Editor"** created by the owner 2026-12-11 for `oregonsboat.org/timeline/editor` and `oregonsboat.org/api/editor`, using the same policy (both owner emails); checked: both paths redirect to the login, `/timeline` stays public. Its AUD is in the production `[vars]` of `wrangler.toml`. `www.oregonsboat.org` is not covered by Access, so the editor page bounces www visitors to the apex (and the API refuses requests without a valid Access token anyway).
 
-## Curators page (on `redesign`, 2026-12-11, not live yet)
+## Curators page (LIVE since 2026-12-11, verified)
 
-`curators.html`: "Curator sign-in" page with a note for non-curators (points to Share Your History, since the site has no separate contact page) and buttons for the Timeline Editor and the archive curator portal. Footer on every page now ends the nonprofit line with "· Curators". The archive's matching footer change is committed on the archive repo's local branch **`curators-footer-link`** (not pushed); on "make it live", merge it into the archive's `main` and push, together with the site.
+`curators.html` (oregonsboat.org/curators, noindex, not in the menu): "Curator sign-in" with a note for non-curators pointing to Share Your History (the site has no separate contact page), and buttons for the Timeline Editor and the archive's `/curator` portal. Every footer ends the nonprofit line with "· Curators", on oregonsboat.org and on the archive (archive commit 8a403e4, live). Verified on all main pages, the 404 page and the archive's coming soon page.
 
 ## Open items (in rough priority order)
 
@@ -91,7 +91,7 @@ Steps 3–6 built on `redesign`, 2026-12-11 (tested locally: save, publish, add,
    - Matching the homepage side menu (Antonio 600) to the lighter top menu (Antonio 400). The owner chose a lighter top menu and left the side menu as it is.
    - A pre-1970 photo appeal on the Share page. The owner removed it from the opening paragraph; it could go elsewhere if they want it.
 4. **Archive dependencies (updated 2026-12-11, live):** express deps, multer 2.5 and sharp 0.35.6 updated; Node pinned to 22.x. sqlite3 stays on 5.1.7 because 6.0.1's prebuilt binary fails on Render (ERR_DLOPEN_FAILED). Remaining alerts are in sqlite3 5's install-time tools (node-gyp, tar), not the running server. Retry sqlite3 6.x when a newer release is out.
-5. **Archive repo housekeeping:** its Dependabot count on GitHub should drop to about 10 after the 2026-12-11 updates; nothing else pending there.
+5. **Archive repo housekeeping:** GitHub still reported 27 Dependabot alerts (1 critical, 21 high) on the archive's main when pushing on 2026-12-11, more than the ~10 expected. Worth a look: check which packages they are in (many may be sqlite3 5's install-time tools).
 6. **Not verified live:** the archive curator's "Download original" button for full-resolution files.
 
 ## Decisions the owner has made (don't undo without asking)
