@@ -114,7 +114,7 @@ Owner asked for a check-up, then for all of it to be done, then said "make it li
 3. **Ideas offered but not decided:**
    - Shop/Donate: the unused Snipcart `cart.html` was removed in the speed and safety pass (it's in git history if wanted).
    - A people page for each builder and guide, linked to archive records.
-   - Moving the archive to Cloudflare (D1 + R2) at archive.oregonsboat.org, instead of the Render address.
+   - Moving the archive to Cloudflare (D1 + R2 + Pages Functions; sharp would be replaced by resizing in the curator's browser). Discussed 2026-12-12: the owner chose to **stay on Render for a while** and revisit later; don't push it. Easier while the archive is small.
    - Matching the homepage side menu (Antonio 600) to the lighter top menu (Antonio 400). The owner chose a lighter top menu and left the side menu as it is.
    - A pre-1970 photo appeal on the Share page. The owner removed it from the opening paragraph; it could go elsewhere if they want it.
 4. **Archive dependencies (updated 2026-12-11, live):** express deps, multer 2.5 and sharp 0.35.6 updated; Node pinned to 22.x. sqlite3 stays on 5.1.7 because 6.0.1's prebuilt binary fails on Render (ERR_DLOPEN_FAILED). Retry sqlite3 6.x when a newer release is out; when it works on Render, the `overrides` in package.json (item 5) can probably be removed.
