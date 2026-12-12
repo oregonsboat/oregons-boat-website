@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Timeline Editor — Oregon's Boat</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/timeline.css?v=2">
+  <link rel="stylesheet" href="/css/timeline-editor.css?v=1">
+</head>
+<body class="ed">
+  <header class="ed-bar">
+    <a class="ed-logo" href="/timeline" title="Open the public timeline"><img src="/assets/Oregon_Boat_Title.png" alt="Oregon's Boat" width="81" height="50"></a>
+    <div class="ed-titleblock">
+      <h1>Timeline Editor</h1>
+      <p class="ed-status" id="ed-status">Loading…</p>
+    </div>
+    <div class="ed-actions">
+      <button type="button" class="ed-btn ed-btn-line" id="ed-history">History</button>
+      <a class="ed-btn ed-btn-line" href="/timeline" target="_blank" rel="noopener">View timeline</a>
+      <button type="button" class="ed-btn ed-btn-gold" id="ed-publish" disabled>Publish</button>
+    </div>
+    <p class="ed-who"><span id="ed-email"></span> · <a href="/cdn-cgi/access/logout">Sign out</a></p>
+  </header>
+
+  <div class="ed-notice" id="ed-notice" role="status" hidden></div>
+
+  <main class="ed-main">
+    <aside class="ed-side" aria-label="Events">
+      <button type="button" class="ed-btn ed-btn-dark ed-add" id="ed-add">+ Add event</button>
+      <input type="search" class="ed-search" id="ed-search" placeholder="Search events" aria-label="Search events">
+      <ul class="ed-list" id="ed-list"></ul>
+    </aside>
+
+    <section class="ed-work" aria-label="Edit">
+      <form class="ed-form" id="ed-form" autocomplete="off" hidden>
+        <h2 class="ed-formtitle" id="ed-formtitle">Edit event</h2>
+
+        <fieldset class="ed-dates" id="ed-datefields">
+          <legend>Date</legend>
+          <div class="ed-row">
+            <label class="ed-f ed-year">Year <input type="number" name="year" min="1000" max="2200" inputmode="numeric"></label>
+            <label class="ed-f">Month <select name="month"></select></label>
+            <label class="ed-f ed-day">Day <input type="number" name="day" min="1" max="31" inputmode="numeric"></label>
+            <label class="ed-check"><input type="checkbox" name="approx"> Approximate <span class="ed-hint">(shows “About 1920”)</span></label>
+          </div>
+          <label class="ed-check"><input type="checkbox" name="hasEnd"> This lasted for a period of time</label>
+          <div class="ed-row" id="ed-endrow" hidden>
+            <label class="ed-f ed-year">Ended year <input type="number" name="endYear" min="1000" max="2200" inputmode="numeric"></label>
+            <label class="ed-f">Month <select name="endMonth"></select></label>
+            <label class="ed-f ed-day">Day <input type="number" name="endDay" min="1" max="31" inputmode="numeric"></label>
+          </div>
+          <label class="ed-f ed-wide">Date shown on the timeline <span class="ed-hint">(optional: leave blank to use the date above)</span>
+            <input type="text" name="display_date" maxlength="80" id="ed-display"></label>
+        </fieldset>
+
+        <label class="ed-f ed-wide">Headline <textarea name="headline" rows="2" maxlength="400"></textarea></label>
+        <label class="ed-f ed-wide">Story <span class="ed-hint">(leave a blank line between paragraphs)</span>
+          <textarea name="text" rows="9" maxlength="12000"></textarea></label>
+
+        <fieldset class="ed-photo">
+          <legend>Photo</legend>
+          <div class="ed-photorow">
+            <div class="ed-thumb" id="ed-thumb"><span>No photo</span></div>
+            <div class="ed-photobtns">
+              <label class="ed-btn ed-btn-line ed-upload">
+                <span id="ed-uploadlabel">Upload photo…</span>
+                <input type="file" id="ed-file" accept="image/*">
+              </label>
+              <button type="button" class="ed-btn ed-btn-plain" id="ed-removephoto" hidden>Remove photo</button>
+              <p class="ed-hint" id="ed-photomsg">JPEG, PNG or WebP. Large photos are made web-size automatically; the original is kept too.</p>
+            </div>
+          </div>
+          <div class="ed-row">
+            <label class="ed-f ed-grow">Credit <input type="text" name="credit" maxlength="200" placeholder="e.g. Helfrich Family Photo"></label>
+            <label class="ed-f ed-grow">Caption <input type="text" name="caption" maxlength="600"></label>
+          </div>
+        </fieldset>
+
+        <p class="ed-link" id="ed-link" hidden></p>
+
+        <div class="ed-formbar">
+          <button type="submit" class="ed-btn ed-btn-dark" id="ed-save">Save changes</button>
+          <button type="button" class="ed-btn ed-btn-plain" id="ed-discard">Discard changes</button>
+          <button type="button" class="ed-btn ed-btn-danger" id="ed-delete">Delete event</button>
+        </div>
+      </form>
+
+      <div class="ed-previewwrap" id="ed-previewwrap" hidden>
+        <h2 class="ed-previewtitle">How it will look</h2>
+        <div class="ed-preview">
+          <div class="tl-stagewrap" id="ed-preview"><div class="tl-stage"></div></div>
+        </div>
+      </div>
+
+      <div class="ed-empty" id="ed-empty">
+        <p>Pick an event on the left to change it, or press <strong>+ Add event</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="ed-dialog" id="ed-historydlg" aria-labelledby="ed-historyh">
+    <div class="ed-dialoghead">
+      <h2 id="ed-historyh">History</h2>
+      <button type="button" class="ed-btn ed-btn-plain" id="ed-historyclose">Close</button>
+    </div>
+    <p class="ed-hint">Every save is kept. Restoring an older version makes it your working copy; nothing changes for visitors until you publish.</p>
+    <ol class="ed-hist" id="ed-hist"></ol>
+  </dialog>
+
+  <script src="/js/timeline-editor.js?v=1" defer></script>
+</body>
+</html>

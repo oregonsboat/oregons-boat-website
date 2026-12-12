@@ -60,6 +60,11 @@ Step 2 (look-only sample) on `redesign`, 2026-12-11: `timeline.html` + `css/time
 - **1931 Guides Association photo** (Flickr 52139000229) returns 404 on Flickr: missing on the live Knight Lab timeline too. Owner needs to supply it.
 - **Goodpasture Bridge photo** belongs to Curt Irish (Flickr 36241830@N06). The owner has Curt Irish's approval to use his photos (confirmed 2026-12-11); copied to R2 like the others.
 
+Steps 3–6 built on `redesign`, 2026-12-11 (tested locally: save, publish, add, delete, photo upload with web copy + original, history restore, conflict and cross-site checks):
+- D1 databases created: `oregonsboat-timeline` (production, id 409b273b…) and `oregonsboat-timeline-preview` (id 789cf42e…). Both seeded with version 1 = the 24 imported events, published.
+- Editor uploads go to R2 `timeline/photos/<date>-<random>.jpg` (web copy, max 1600px, made in the browser) and `timeline/originals/…` (the file as uploaded).
+- **Still to do: Cloudflare Access** (owner does the dashboard steps): create the Zero Trust team, an Access application for `oregonsboat.org/timeline/editor*` + `/api/editor*` and the same paths on `redesign.oregons-boat.pages.dev`, policy = owner's email(s). Then put the team domain and the application AUD tag into `wrangler.toml` (`ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, both production and preview). Until then the editor shows "The editor sign-in has not been set up yet." and cannot change anything.
+
 ## Open items (in rough priority order)
 
 0. **Owner to-dos from 2026-12-11:**

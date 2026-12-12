@@ -1,9 +1,11 @@
 /* Oregon's Boat timeline.
    Desktop: a story card with prev/next arrows and a draggable, zoomable year ruler.
    Phones (under 820px): a simple vertical list.
-   Data: data/timeline.json for now; later the Cloudflare API. */
+   Data: the published timeline from /api/timeline (Cloudflare), with
+   data/timeline.json as a backup if the service can't be reached. */
 (() => {
-  const DATA_URL = 'data/timeline.json?v=2';
+  const DATA_URL = '/api/timeline';
+  const BACKUP_URL = '/data/timeline.json?v=2';
   const DESKTOP = window.matchMedia('(min-width: 820px)');
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -39,8 +41,9 @@
   let events = [];
   let span = '';
 
-  fetch(DATA_URL)
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  const getJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  getJSON(DATA_URL)
+    .catch(() => getJSON(BACKUP_URL))
     .then((data) => {
       title = data.title || { headline: 'Timeline' };
       events = (data.events || []).slice().sort((a, b) => yearOf(a.start) - yearOf(b.start));

@@ -20,12 +20,14 @@ git checkout main && git merge --ff-only redesign && git push origin main
 # then verify the live site (see "Checking the live site" below)
 ```
 
+Timeline data lives in D1 as full-copy versions (`versions` table: newest row = editor's working copy, newest `published` row = what visitors see). Local testing: `npx wrangler pages dev . --port 8788` with a `.dev.vars` file containing `DEV_EDITOR_EMAIL=editor@localhost` (skips the login on localhost only; never set it in Cloudflare). Run Wrangler with `XDG_CONFIG_HOME=$HOME/.wrangler-oregonsboat` for the Oregon's Boat account.
+
 Ignore the old "Netlify credit" rule found in older notes: the site no longer uses Netlify.
 
 ## Hosting
 
 - **Cloudflare Pages** project `oregons-boat` (account owned by Oregon's Boat), connected to GitHub repo **oregonsboat/oregons-boat-website**. Production branch `main`; no build step; output directory is the repo root, so **every committed file is publicly served**.
-- `_redirects` keeps internal files (this file, `docs/`, `README.md`, etc.) off the public site, and sends the retired `/awards.html` to `/film.html#awards`. Add new internal files there too.
+- `_redirects` keeps internal files (this file, `docs/`, `README.md`, `wrangler.toml`, `lib/`, `functions/`, `schema/`, etc.) off the public site, and sends the retired `/awards.html` to `/film.html#awards`. Add new internal files there too.
 - Cloudflare Pages strips `.html` with a 308 (e.g. `/film.html` to `/film`). `404.html` is served for unknown paths.
 - Ignore the remote branch `cloudflare/workers-autoconfig`; it came from an abandoned setup attempt.
 
@@ -48,7 +50,10 @@ Cloudflare security (oregonsboat.org): AI training crawlers blocked (GPTBot, Cla
 | `index.html` + `css/home.css` | Homepage: research-style layout with a mahogany side panel menu (The Film, Events, Research Archive, Timeline, People) |
 | `film.html` | The 2024 award-winning documentary, five acts, and the **Awards & Festival Selections** section (`#awards`) |
 | `boatshow.html` | McKenzie River Wooden Boat Festival: held the **fourth Saturday in April** (next: Saturday, April 24, 2027, Eagle Rock Lodge, Vida) |
-| `timeline.html` | Interactive timeline (iframe) |
+| `timeline.html` + `css/timeline.css` + `js/timeline.js` | Our own interactive timeline (replaced Knight Lab). Reads `/api/timeline`; `data/timeline.json` is only a backup copy |
+| `timeline/editor.html` + `js/timeline-editor.js` + `css/timeline-editor.css` | Timeline editor at `/timeline/editor`, behind Cloudflare Access (email code login) |
+| `functions/api/` + `lib/timeline/` | Pages Functions: `/api/timeline` (public, published version) and `/api/editor/*` (editors only; verifies the Access token) |
+| `wrangler.toml` | Pages bindings: D1 `oregonsboat-timeline` (production) / `oregonsboat-timeline-preview` (all preview branches), R2 `oregonsboat-media`. Schema in `schema/timeline.sql` |
 | `share.html` + `css/share.css` + `js/share.js` | Share Your History form |
 | `cart.html` | Shop: Snipcart is **not configured** (placeholder key `YOUR_SNIPCART_API_KEY_HERE`); not linked from the menu |
 | `404.html` | Not-found page |
