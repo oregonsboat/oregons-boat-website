@@ -21,8 +21,9 @@ bucket_name = "oregonsboat-media"
 
 [env.preview.vars]
 MEDIA_BASE = "https://media.oregonsboat.org"
-ACCESS_TEAM_DOMAIN = ""
-ACCESS_AUD = ""
+# Cloudflare Access app that Pages created for preview deployments (*.oregons-boat.pages.dev)
+ACCESS_TEAM_DOMAIN = "https://oregonsboat.cloudflareaccess.com"
+ACCESS_AUD = "255e9d0b3adb79d44b333b97ec27be714ca9fba42cf8354a39bb290bd3401059"
 
 [[env.preview.d1_databases]]
 binding = "DB"
