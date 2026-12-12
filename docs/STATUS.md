@@ -76,7 +76,7 @@ Steps 3–6 built on `redesign`, 2026-12-11 (tested locally: save, publish, add,
 
 `curators.html` (oregonsboat.org/curators, noindex, not in the menu): "Curator sign-in" with a note for non-curators pointing to Share Your History (the site has no separate contact page), and buttons for the Timeline Editor and the archive's `/curator` portal. Every footer ends the nonprofit line with "· Curators", on oregonsboat.org and on the archive (archive commit 8a403e4, live). Verified on all main pages, the 404 page and the archive's coming soon page.
 
-## One curator sign-in on subdomains (archive LIVE; website waiting for timeline.oregonsboat.org)
+## One curator sign-in on subdomains (LIVE 2026-12-12)
 
 Owner's request: Timeline Editor at **timeline.oregonsboat.org**, archive at **archive.oregonsboat.org**, one email-code sign-in (Cloudflare Access) for both, curators = oregonsboat@gmail.com, randy.dersham@gmail.com, more added later by email. Owner chose email code (no passwords, so no "forgot password"), wanted the Access login page restyled and **no "Sign in with Cloudflare"** option. Public timeline stays at oregonsboat.org/timeline.
 
@@ -88,7 +88,7 @@ Done in Cloudflare by the owner (2026-12-12), verified by the login page HTML:
 - DNS: CNAME archive → drift-boat-history-database.onrender.com, proxied; Render custom domain archive.oregonsboat.org verified.
 
 - **Archive: LIVE** (archive main 7c78afc). Basic auth and ADMIN_PASS no longer used; curator routes verify the Access token (cookie CF_Authorization or header) against team oregonsboat.cloudflareaccess.com and the archive AUD (default in server.js, env ACCESS_AUD overrides); onrender.com 301s to archive.oregonsboat.org; /index.html → /curator, /archive.html → /archive. Checked live: coming soon + 6 pictures, public list 3 fields only, single record 404 and auth-status false without sign-in, a fake cookie is rejected, Access login on /curator, /archive, /item. ADMIN_USER/ADMIN_PASS in Render can be deleted.
-- **Website: on `redesign`, not live.** Waits for the owner to add **timeline.oregonsboat.org** as a Pages custom domain (Workers & Pages → oregons-boat → Custom domains), because `functions/timeline/editor.js` redirects oregonsboat.org/timeline/editor there. The owner already said "make it live" for it (2026-12-12): push `main` once that domain answers, then check the editor and the Archive links.
+- **Website: LIVE** (main d1728e9). Pages custom domain timeline.oregonsboat.org added by the owner (DNS CNAME timeline → oregons-boat.pages.dev, proxied; Cloudflare didn't create it automatically, the owner added it from the Complete DNS setup prompt). Checked live: timeline.oregonsboat.org and oregonsboat.org/timeline/editor go to the Access login (same AUD 9d35627c…), all pages 200, no onrender.com links left, Curators page buttons point to timeline.oregonsboat.org and archive.oregonsboat.org/curator. **Not checked by me (needs a sign-in):** that the editor opens at timeline.oregonsboat.org/ and that one code signs you in to both; ask the owner.
 
 ## Speed and safety pass (2026-12-12, later session): LIVE, verified
 
