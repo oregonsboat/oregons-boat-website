@@ -2,11 +2,10 @@
 
 Last updated: **2026-12-12**, end of session: new Cloudflare timeline and Timeline Editor (replacing Knight Lab, Flickr and the Google Sheet), Curators page and footer link, archive security fix (27 alerts down to 1). Before that, 2026-12-11: Film page redesign, self-hosted video, YouTube channel, archive footer and dependency updates. 2026-12-10: the move to Cloudflare and the new site launch. Rules and architecture are in [../CLAUDE.md](../CLAUDE.md).
 
-## On the preview, waiting for "make it live" (2026-12-23)
+## Saved, not live: Veltie Pruitt geology page (2026-12-23)
 
-- New page `veltie-pruitt-geology-notes.html` (+ `css/research.css`, `assets/research/`): transcription of Veltie Pruitt's geology notes for *Shooting the Deschutes*. Linked from Act II on The Film page and listed in `sitemap.xml`. The owner confirmed the Pruitt family's permission on 2026-12-23.
-- The page is generated from `../SHOOTING THE DESCHUTES/06 Research Documents/` by that project's `tools/build-site-page.mjs`. Edit the document there and rebuild; don't edit the page by hand.
-- Open question for the owner: AI training crawlers are blocked on this site, which may limit how well AI tools know this page.
+- The owner likes the page but does **not** want it live. It was removed from `redesign` so it can't go out with other changes. Do not publish it unless the owner asks.
+- Saved on this Mac in branch `saved/veltie-geology-page` (commit 328ee8b) and in `../SHOOTING THE DESCHUTES/06 Research Documents/Website page (saved, not live)/`. Owner's idea for later: a page for *Shooting the Deschutes*.
 
 ## Where things stand
 
