@@ -3,6 +3,8 @@ import sqlite3
 import unittest
 from datetime import date
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import people_stats as stats
 import weekly_traffic as report
@@ -22,6 +24,21 @@ class PeopleReport(unittest.TestCase):
     def test_empty(self):
         self.assertIsNone(stats.read_stats(self.query,self.end))
         self.assertEqual(stats.render(None,0),('',[]))
+
+    def test_branded_mail_once(self):
+        with TemporaryDirectory() as tmp, patch.object(report.subprocess, 'run') as mail:
+            html = Path(tmp) / '2027-01-03.html'
+            pdf, preview = html.with_suffix('.pdf'), html.with_suffix('.png')
+            args = (self.end, html, pdf, preview, ('sender@example.org','reader@example.org'))
+            mail.side_effect = [report.subprocess.CompletedProcess([],0,stdout=s)
+                                for s in ('ready','accepted')]
+            report.email_report(*args)
+            sent = mail.call_args.args[0]
+            self.assertEqual(sent[2],'send')
+            self.assertEqual(sent[-2:],[str(pdf),str(preview)])
+            self.assertNotIn(str(html),sent)
+            self.assertIn('No duplicate', report.email_report(*args))
+            self.assertEqual(mail.call_count,2)
 
     def test_week(self):
         self.db.executemany('INSERT INTO dbp_daily VALUES(?,?,?,?)', [

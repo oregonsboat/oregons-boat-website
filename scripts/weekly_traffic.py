@@ -11,7 +11,7 @@ import sys
 from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 from string import Template
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from zoneinfo import ZoneInfo
 
 if __package__:
@@ -240,19 +240,50 @@ def save_report(end, html):
     return output
 
 
-def email_report(end, path, summary, addresses, check_only=False):
+def print_report(path):
+    """Print the self-contained report with its original artwork and bundled fonts."""
+    chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    pdf = path.with_name(f"Oregons-Boat-Weekly-Traffic-{path.stem}.pdf")
+    preview = path.with_name(f"Oregons-Boat-Preview-{path.stem}.png")
+    try:
+        # Render in a fresh directory so a failed print can never send last run's file.
+        with TemporaryDirectory(dir=path.parent) as work:
+            output = Path(work) / "report.pdf"
+            image = Path(work) / "preview.png"
+            subprocess.run([
+                chrome, "--headless", "--disable-background-networking", "--no-first-run",
+                "--no-default-browser-check", f"--user-data-dir={work}/profile",
+                "--no-pdf-header-footer", f"--print-to-pdf={output}", path.resolve().as_uri(),
+            ], check=True, capture_output=True, timeout=60)
+            if not output.read_bytes().startswith(b"%PDF-"):
+                raise ReportError("Printing the branded report failed. No email sent.")
+            # Place the first page in the message and keep all pages in the printable PDF.
+            if shutil.which("pdftoppm"):
+                command = ["pdftoppm", "-f", "1", "-l", "1", "-singlefile", "-png",
+                           "-r", "96", output, image.with_suffix("")]
+            else:
+                command = ["/usr/bin/sips", "-s", "format", "png", output, "--out", image]
+            subprocess.run(command, check=True, capture_output=True, timeout=30)
+            if not image.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
+                raise ReportError("Could not make the report preview. No email sent.")
+            for source, destination in ((output, pdf), (image, preview)):
+                source.chmod(0o600)
+                source.replace(destination)
+    except (OSError, subprocess.SubprocessError) as error:
+        raise ReportError(f"Could not print the branded PDF and preview ({type(error).__name__}). No email sent.") from error
+    return pdf, preview
+
+
+def email_report(end, path, pdf, preview, addresses, check_only=False):
     """Ask Mail to send this exact report once. Preserve uncertain outcomes for review."""
-    subject = f"Oregon’s Boat weekly website traffic · {period(end)}"
-    body = summary + (
-        "\n\nCloudflare estimates exclude known bot categories. Visits can include repeat visitors. "
-        "Film page views don’t measure plays. The full report is attached."
-    )
+    subject = f"Oregon’s Boat · Weekly traffic report · {period(end)}"
+    body = f"Oregon’s Boat · {period(end)}\nOpen the attached PDF for the full report and a printable copy."
     script = Path(__file__).with_name("weekly_traffic_mail.applescript")
     marker = path.with_suffix(".email")
 
     def mail(action):
         result = subprocess.run(
-            ["/usr/bin/osascript", str(script), action, *addresses, subject, body, str(path)],
+            ["/usr/bin/osascript", str(script), action, *addresses, subject, body, str(pdf), str(preview)],
             capture_output=True, text=True, timeout=60, check=True,
         )
         return result.stdout.strip()
@@ -264,7 +295,7 @@ def email_report(end, path, summary, addresses, check_only=False):
     if mail("check") != "ready":
         sys.exit("Email preflight failed. No email sent.")
     if check_only:
-        return "Mail account and report attachment checked. No message created or sent."
+        return "Mail account, PDF and preview checked. No message created or sent."
 
     # Exclusive creation protects against overlapping runs. If Mail times out,
     # leave the marker in place so a retry cannot send another copy.
@@ -298,10 +329,12 @@ def main():
     path = save_report(end, html)
     print(summary)
     print(f"Local report saved to {path}", flush=True)
+    pdf, preview = print_report(path)
+    print(f"Branded PDF saved to {pdf}", flush=True)
     addresses = args.email or args.check_email
     if addresses:
         try:
-            print(email_report(end, path, summary, addresses, check_only=bool(args.check_email)))
+            print(email_report(end, path, pdf, preview, addresses, check_only=bool(args.check_email)))
         except (OSError, subprocess.SubprocessError) as error:
             sys.exit(f"Report saved. Email unconfirmed ({type(error).__name__}). Check Apple Mail before retrying.")
 
