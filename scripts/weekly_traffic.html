@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Oregon’s Boat · Weekly website traffic · $period</title>
+<style>
+/* $license */
+@font-face { font-family:Display; src:url(data:font/woff;base64,$display) format("woff") }
+@font-face { font-family:Report; src:url(data:font/woff;base64,$text) format("woff") }
+@font-face { font-family:Report; font-weight:bold; src:url(data:font/woff;base64,$bold) format("woff") }
+@font-face { font-family:ReportItalic; font-style:italic; src:url(data:font/woff;base64,$italic) format("woff") }
+* { box-sizing:border-box }
+body { margin:0; background:#f4eee3; color:#24150f; font:1rem/1.45 Report,sans-serif; font-variant-numeric:tabular-nums }
+main { max-width:850px; margin:1.5rem auto; background:#fffefa; container-type:inline-size }
+h1,h2,p { margin:0 }
+h1,h2,.total { font:normal 2rem/1.2 Display,sans-serif }
+header { position:relative; background:#24150f; height:20.75cqw; color:#fffefa; border-bottom:.49cqw solid #b08a48 }
+header img { width:22.22%; height:auto; position:absolute; top:3.27cqw; left:6.37% }
+header::before { content:""; position:absolute; left:32.19%; top:3.92cqw; width:1px; height:12.42cqw; background:#b08a48 }
+header div { position:absolute; left:35.95%; top:4.35cqw }
+header strong { display:block; font-size:1.635cqw; line-height:1.25; color:#e8df7a; text-transform:uppercase }
+h1 { font-size:4.9cqw; margin:.28cqw 0 1.24cqw -.12cqw }
+header p { font:italic 2.45cqw/1.25 ReportItalic,Georgia,serif }
+article { padding:0 7.19% 1.6rem }
+.lead { padding-top:1.35rem; font-size:1.05rem }
+.totals { display:grid; grid-template-columns:repeat(3,1fr); margin:1.6rem 0 }
+.totals div + div { padding-left:12%; border-left:1px solid #cfbfa3 }
+.total { display:block; font-size:clamp(1.7rem,5.2cqw,2.75rem) }
+.totals b { display:block; margin:.32rem 0 .1rem; color:#805021; font-size:.93rem }
+small,footer { font-size:.84rem; color:#614b3b }
+section { border-top:1px solid #b08a48; padding-top:1rem }
+h2 { font-size:1.8rem; margin-bottom:.2rem }
+table { width:100%; border-collapse:collapse; margin-top:.65rem; font-size:.96rem }
+th,td { text-align:right; border-bottom:1px solid #e4dccb; padding:.64rem .3rem; font-weight:400 }
+th:first-child { text-align:left; padding-left:0; width:34% }
+thead th,aside strong { font-size:.84rem; font-weight:bold; color:#805021 }
+tbody th { font-weight:bold }
+.bar { display:block; background:#b08a48; height:4px; margin-top:.23rem }
+tbody tr:first-child .bar { background:#24150f }
+aside { background:#f7f3e9; margin:1.45rem 0; padding:.95rem 1.2rem; font-size:.95rem }
+aside strong { display:block; text-transform:uppercase; margin-bottom:.2rem }
+footer { border-top:1px solid #b08a48; padding-top:.85rem }
+footer p + p { margin-top:.45rem }
+a { color:#805021 }
+@container (max-width:640px) {
+  article { padding:0 4% 1.2rem }
+  header { height:26cqw }
+  header img { width:25%; left:4%; top:5cqw }
+  header::before { top:4.2cqw; height:17cqw }
+  header div { top:4.25cqw }
+  header strong { font-size:2.45cqw }
+  h1 { font-size:5.8cqw; margin:.4cqw 0 1.7cqw }
+  header p { font-size:3.55cqw }
+  .totals { margin:1.1rem 0 }
+  .totals div + div { padding-left:8% }
+  .totals b,small,thead th { font-size:clamp(.69rem,2.9cqw,.82rem) }
+  .lead,aside { font-size:.94rem }
+  .totals small { display:block }
+  .totals small span { display:block }
+  th,td { padding:.55rem .12rem; font-size:clamp(.72rem,3.15cqw,.93rem) }
+  th:first-child { width:28% }
+  aside { padding:.8rem }
+}
+@media (max-width:850px) { main { margin:0 auto } }
+.activity { padding:1.4rem 0; overflow-wrap:anywhere }
+.activity div { margin:1rem 0 }
+.activity b { color:#805021 }
+@page { size:letter; margin:0 }
+@media print {
+  .activity { break-before:page; padding-top:2rem; font-size:10pt }
+  .activity div { margin:.65rem 0 }
+  * { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  body { font-size:10pt; background:white }
+  main { margin:0; max-width:none }
+  article { padding-bottom:0 }
+  .lead { padding-top:12pt; font-size:12pt }
+  .totals,aside { margin:14pt 0 }
+  th,td { padding:.46rem .25rem }
+  table,aside { font-size:10.5pt }
+  footer { font-size:9pt }
+}
+</style>
+<main>
+  <header>
+    <img src="data:image/png;base64,$logo" alt="Oregon’s Boat" width="800" height="494">
+    <div>
+      <strong>$date_range</strong>
+      <h1>Weekly website traffic</h1>
+      <p>The McKenzie River Drift Boat</p>
+    </div>
+  </header>
+  <article>
+    <p class="lead">$highlight</p>
+    <div class="totals">
+      <div><span class="total">$visits</span><b>Visits</b><small>$visits_change <span>($old_visits last week)</span></small></div>
+      <div><span class="total">$views</span><b>Page views</b><small>$views_change <span>($old_views last week)</span></small></div>
+      <div><span class="total">$depth</span><b>Views per visit</b><small>$old_depth last week</small></div>
+    </div>
+    <section>
+      <h2>Pages people opened</h2>
+      <small>Compared with $prior · Pacific time</small>
+      <table aria-label="Page views and visits by page">
+        <thead><tr><th>Page</th><th>Views</th><th>Last week</th><th>Change</th><th>Visits<br>started</th></tr></thead>
+        <tbody>$rows</tbody>
+      </table>
+    </section>
+    <aside><strong>What to watch</strong>$watch</aside>
+    $activity
+    <footer>
+      <p>A visit starts when someone arrives directly or from another site. One person can visit more than once. Views per visit is the average number of pages opened per visit, including repeat views.</p>
+      <p><a href="https://developers.cloudflare.com/analytics/account-and-zone-analytics/zone-analytics/">Cloudflare</a> estimates for the pages above on oregonsboat.org and www. The report excludes known bot categories, video files, the archive and editor. Some automated traffic can remain.</p>
+    </footer>
+  </article>
+</main>
+</html>

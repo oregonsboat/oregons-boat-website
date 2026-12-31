@@ -50,6 +50,36 @@
     v.preload = 'auto';
     v.poster = 'assets/film/hero-poster.jpg';
     screen.appendChild(v);
+    // Count actual playback once per opening. Seeking ahead cannot fill played ranges.
+    const kind = start ? 'chapter' : which;
+    let started = false, halfway = false;
+    v.addEventListener('playing', () => {
+      if (!started) window.boatActivity?.(kind + '_start');
+      started = true;
+    });
+    function coverage() {
+      let seconds = 0;
+      for (let i = 0; i < v.played.length; i++) seconds += v.played.end(i) - v.played.start(i);
+      return seconds / v.duration;
+    }
+    function progress() {
+      if (started && !halfway && kind === 'film' && coverage() >= .5) {
+        halfway = true;
+        window.boatActivity?.('film_half');
+      }
+    }
+    v.addEventListener('timeupdate', progress);
+    v.addEventListener('ended', () => {
+      if (!started) return;
+      progress();
+      if (kind !== 'chapter' && coverage() >= .95) window.boatActivity?.(kind + '_finish');
+      const invite = document.createElement('a');
+      invite.className = 'dbp-end';
+      invite.href = '/drift-boat-people?from=after-film';
+      invite.textContent = 'Hear about our next film · Join Drift Boat People →';
+      screen.appendChild(invite);
+      v.addEventListener('playing', () => invite.remove(), {once:true});
+    }, {once:true});
 
     theater.hidden = false;
     document.body.classList.add('theater-open');
@@ -66,7 +96,7 @@
       v.play().catch(function () {});
     } else {
       loadHlsJs().then(function () {
-        if (theater.hidden) return;
+        if (theater.hidden || !v.isConnected) return;
         if (!window.Hls.isSupported()) { showError(); return; }
         hls = new window.Hls({ startPosition: start || -1, capLevelToPlayerSize: true });
         hls.on(window.Hls.Events.ERROR, function (e, data) { if (data && data.fatal) showError(); });
@@ -102,7 +132,7 @@
     if (e.key === 'Escape') close();
     if (e.key === 'Tab') {
       // keep keyboard focus inside the player
-      var f = theater.querySelectorAll('button, video');
+      var f = theater.querySelectorAll('button, video, a');
       var first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }

@@ -20,6 +20,7 @@ binding = "MEDIA"
 bucket_name = "oregonsboat-media"
 
 [env.preview.vars]
+PEOPLE_MODE = "preview"
 MEDIA_BASE = "https://media.oregonsboat.org"
 # Cloudflare Access app that Pages created for preview deployments (*.oregons-boat.pages.dev)
 ACCESS_TEAM_DOMAIN = "https://oregonsboat.cloudflareaccess.com"

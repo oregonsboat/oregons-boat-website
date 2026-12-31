@@ -6,3 +6,6 @@
 .wrangler/
 .dev.vars
 node_modules/
+# Private weekly site analytics, kept on this Mac
+/docs/traffic-reports/
+__pycache__/

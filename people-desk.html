@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Drift Boat People · Owner desk</title>
+<link rel="stylesheet" href="/css/styles.css?v=10">
+<link rel="stylesheet" href="/css/people.css?v=1">
+<main class="dbp">
+<div class="dbp-desk">
+<a href="/drift-boat-people">View signup page →</a>
+<h1>Drift Boat People</h1>
+<p id="status" role="status">Checking the owner sign-in…</p>
+<div hidden id="desk">
+  <p id="totals"></p>
+  <section>
+    <h2>Plan an email</h2>
+    <p>Choose a starting point, replace the brackets and review the invitation. These are drafts. This page never sends a campaign.</p>
+    <label>Occasion<select id="occasion">
+      <option>Monthly river story</option><option>Quarterly documentary update</option>
+      <option>Festival invitation</option><option>Film premiere</option><option>Fundraising invitation</option>
+    </select></label>
+    <pre id="draft"></pre>
+    <details><summary>Suggested giving levels</summary>
+      <p>Joining is free. Suggested gifts are $25 River Supporter, $100 History Keeper, $250 Documentary Supporter and $1,000 or more Preservation Patron. Offer a monthly option when a payment service is connected.</p>
+    </details>
+  </section>
+  <section>
+    <h2>Confirmed subscribers</h2>
+    <label>Include<select id="topic"><option value="all">All confirmed subscribers</option>
+      <option value="films">New films</option><option value="history">Historic photos</option><option value="events">Boat festival</option>
+      <option value="support">Supporting a film</option></select></label>
+    <p>Download a fresh list before each mailing. Keep this file private. Use an email service that sends individually, honors opt-outs and inserts each person’s own unsubscribe link. Never paste the list into the To or Cc field.</p>
+    <button id="export" type="button">Download private CSV</button>
+    <p id="export-status" role="status"></p>
+  </section>
+  <section>
+    <h2>Record a gift received</h2>
+    <p>Enter only completed gifts. Use the same anonymous donor code for repeat gifts. This records a payment made elsewhere. It does not charge anyone.</p>
+    <form id="gift">
+      <div class="dbp-options">
+        <label>Donor code<input required name="donor" maxlength="48" pattern="[A-Za-z0-9_\-]+"></label>
+        <label>Unique receipt code<input required name="receipt" maxlength="48" pattern="[A-Za-z0-9_\-]+"></label>
+        <label>Amount in dollars<input required name="amount" type="number" min="0.01" step="0.01"></label>
+        <label>Date received<input required name="day" type="date"></label>
+        <label>Project<select name="project"><option value="film">Future films</option><option value="preservation">Preservation</option></select></label>
+        <label><input type="checkbox" name="monthly">Monthly gift</label>
+      </div>
+      <button>Record gift</button>
+      <p id="gift-status" role="status"></p>
+    </form>
+  </section>
+  <details><summary>Recent daily activity</summary><pre id="activity"></pre></details>
+</div>
+</div>
+</main>
+<script src="/js/people-desk.js?v=1"></script>
+</html>
