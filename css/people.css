@@ -8,12 +8,6 @@
 .dbp-end:hover { color:#24150f; background:#fff }
 .dbp { max-width:none; background:#f4eee3; padding:clamp(26px,5vw,70px) 5% }
 .dbp [hidden] { display:none!important }
-.dbp-grid { display:grid; grid-template-columns: 43fr 57fr; max-width:1100px; margin:auto; background:#fffdf8; box-shadow:0 8px 26px #24150f12 }
-.dbp-photo { background:linear-gradient(0deg,#1c110cef 0%,#29180fac 45%,#29180f08 85%),url('../assets/Prince_Helfrich_trip.jpg') center/cover; display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(24px,4vw,54px); color:#fffdf8; min-height:530px }
-.dbp-photo h1 { color:#fffdf8; font:600 clamp(45px,5vw,67px)/1.12 'Antonio',sans-serif; letter-spacing:0; margin:10px 0 18px }
-.dbp-photo p { font:italic 21px/1.4 'Source Serif 4',Georgia,serif; color:inherit; margin:0 }
-.dbp-photo strong,.dbp-kicker { color:#e8df7a; font-size:12px; text-transform:uppercase; letter-spacing:.17em }
-.dbp-content { padding:clamp(22px,4vw,48px); align-self:center; min-width:0 }
 .dbp h2 { font:600 32px/1.22 'Antonio',sans-serif; margin:0 0 12px; letter-spacing:0 }
 .dbp h2::after { display:none }
 .dbp-content p,.dbp fieldset,.dbp form { margin:0 0 20px }
@@ -40,9 +34,6 @@
 .dbp-desk pre { white-space:pre-wrap; font:inherit; overflow-wrap:anywhere; background:#f4eee3; padding:15px }
 .dbp-desk .dbp-options { align-items:start }
 @media(max-width:820px){
- .dbp-grid { grid-template-columns:1fr }
- .dbp-photo { min-height:260px; padding-top:65px }
- .dbp-photo p { font-size:18px }
  .dbp-invite { flex-direction:column; align-items:start }
  .dbp { padding:0 }
 }
@@ -50,7 +41,69 @@
 
 @media(max-width:768px) {
  .dbp-page:not(.menu-open) .nav-menu { visibility:hidden }
- .dbp-photo { background-position:center 42% }
- .dbp-photo strong { color:#fff4a8; text-shadow:0 1px 5px #24150f }
 }
 .dbp #dbp-giving { margin:0 0 16px; padding:14px; background:#f4eee3 }
+
+/* Community and newsletter share a page, but have separate signups. */
+.dbp-page .dbp { padding:0 }
+.dbp-width { width:min(1100px,88%); margin-inline:auto }
+.dbp-page .dbp p { margin:0; color:inherit }
+.dbp .dbp-label { font:600 13px/1.4 'Work Sans',sans-serif; letter-spacing:.14em; text-transform:uppercase }
+.dbp-river {
+  background:linear-gradient(90deg,rgba(29,15,9,.99) 0%,rgba(36,21,15,.94) 28%,rgba(36,21,15,.78) 45%,rgba(36,21,15,.04) 69%),
+    #24150f url('../assets/Prince_Helfrich_trip.jpg') 46% 50% / cover no-repeat;
+  color:#fffaf1; padding:clamp(46px,5.3vw,78px) 0; border-bottom:4px solid #b08a48;
+}
+.dbp-river .dbp-label { color:#e8df7a }
+.dbp-river h1 { color:inherit; font:600 clamp(52px,6.1vw,84px)/1.1 'Antonio',sans-serif; letter-spacing:-.01em; margin:12px 0 20px }
+.dbp-lead { width:min(49%,522px); font:400 clamp(19px,1.65vw,23px)/1.45 'Source Serif 4',Georgia,serif; text-wrap:pretty }
+.dbp-links { display:flex; flex-wrap:wrap; align-items:center; gap:16px 26px; margin:29px 0 20px }
+.dbp-links a { color:inherit; font-weight:600; text-decoration:none }
+.dbp-links a:hover,.dbp-story a:hover strong { text-decoration:underline; text-underline-offset:4px }
+.dbp-links a.dbp-primary { display:inline-flex; align-items:center; gap:14px; padding:14px 22px; background:#e8df7a; color:#24150f; border-radius:4px }
+.dbp-links a.dbp-primary:hover { background:#fff3a5; text-decoration:none }
+.dbp-links span,.dbp-story strong span { font:normal 1.18em/1 system-ui }
+.dbp-river a:focus-visible { outline-color:#fff }
+.dbp-page .dbp .dbp-host { font-size:14px; color:#f3e9d6; line-height:1.55 }
+.dbp-story { background:#fffdf8; border-bottom:1px solid #d8c8ae }
+.dbp-story a { display:flex; align-items:center; gap:26px; padding:32px 0; text-decoration:none; color:#49362c }
+.dbp-story svg { flex-shrink:0; color:#8a5a2b }
+.dbp-story h2 { font-size:clamp(25px,2.35vw,32px); margin:5px 0 7px }
+.dbp-story strong { margin-left:auto; color:#75461b; white-space:nowrap }
+.dbp-story .dbp-label,.dbp-intro .dbp-label { color:#885627; font-size:12px }
+.dbp-news { display:grid; grid-template-columns: 40fr 60fr; align-items:start; gap:7%; padding:clamp(40px,5vw,72px) 0; scroll-margin-top:100px }
+.dbp-intro h2 { font-size:clamp(34px,3.2vw,47px); margin:10px 0 18px }
+.dbp-intro p { font-size:17px; line-height:1.6 }
+.dbp-page .dbp-intro .dbp-separate { color:#644f40; margin-top:18px; font-size:15px }
+.dbp-content { background:#fffdf8; padding:clamp(22px,3vw,38px); box-shadow:0 6px 20px #24150f0c; min-width:0; border-top:3px solid #b08a48 }
+.dbp-page .dbp-content p:not(:empty) { margin:0 0 18px }
+.dbp-page .dbp-content p:empty,.dbp-page .dbp-content p:has(> [hidden]:only-child) { display:none }
+.dbp-page .dbp-content details p:not(:empty) { margin:10px 0 }
+.dbp-page .dbp-content #dbp-error { color:#943625 }
+.dbp-fields { display:grid; gap:16px; grid-template-columns:1fr 1fr }
+@media (max-width:960px) {
+  .dbp-river { background-image:linear-gradient(90deg,#24150ff5,#24150fd9 50%,#24150f22 96%),url('../assets/Prince_Helfrich_trip.jpg') }
+  .dbp-lead { width:min(540px,70%) }
+  .dbp-news { grid-template-columns:1fr; gap:26px }
+  .dbp-story a { gap:20px }
+}
+@media (max-width:700px) {
+  .dbp-river {
+    background-image:linear-gradient(0deg,#24150f 0%,#24150f 63%,rgba(36,21,15,0) 93%),url('../assets/Prince_Helfrich_trip.jpg');
+    background-position:center,57% top; background-size:cover,auto 235px; padding:172px 0 32px;
+  }
+  .dbp-lead { width:auto }
+  .dbp-river h1 { font-size:clamp(42px,10.8vw,62px); margin:8px 0 16px }
+  .dbp-links { gap:17px; margin:22px 0 18px }
+  .dbp-story a { display:grid; grid-template-columns:1fr; gap:14px; padding:25px 0 }
+  .dbp-story strong { margin:0 }
+  .dbp-story svg { display:none }
+  .dbp-news { padding:32px 0; gap:20px }
+  .dbp-fields { grid-template-columns:1fr; gap:0 }
+}
+@media (max-width:490px) {
+  .dbp-links { flex-direction:column; align-items:start }
+  .dbp-primary { justify-content:center; width:100% }
+  .dbp-secondary { align-self:center }
+  .dbp-content button { width:100% }
+}

@@ -1,7 +1,7 @@
 import {json, fail, mode, readBody, sources, interests, today} from '../../lib/people/common.js';
 import {deliver, configured, site, welcome} from '../../lib/people/mail.js';
 
-const consent = 'Email me Drift Boat People updates from Oregon’s Boat. I can unsubscribe at any time.';
+const consent = 'Send me the Drift Boat People newsletter from Oregon’s Boat. I can unsubscribe at any time.';
 const pending = 'Check your inbox for a confirmation link. If you’re already subscribed, you’re all set.';
 const token = () => crypto.randomUUID() + crypto.randomUUID();
 async function digest(value) {
@@ -42,7 +42,7 @@ async function join(env, data, preview) {
   const link = '#confirm=' + key;
   if (preview) return json({message:'Preview only. No email was sent. Open the test link to finish joining.',link});
   try {
-    await deliver(env,email,'Confirm your Drift Boat People signup',
+    await deliver(env,email,'Confirm your Drift Boat People newsletter subscription',
       'Please confirm your request for email updates from Oregon’s Boat within 24 hours.\n\n' +
       site + link + '\n\nIf you didn’t ask to join, you can ignore this message.');
   } catch {
@@ -76,7 +76,7 @@ async function change(env, data, preview) {
   const leave = '#unsubscribe=' + key;
   if (!preview) {
     try {
-      await deliver(env,result.results[0].email,'Welcome to Drift Boat People',
+      await deliver(env,result.results[0].email,'Welcome to the Drift Boat People newsletter',
         welcome + '\n\nShare your history\nhttps://oregonsboat.org/share\n\nUnsubscribe\n' + site + leave);
     } catch {
       return json({message:welcome+'\n\nYour subscription is active. We couldn’t send your welcome email. Keep the unsubscribe link below.',link:leave});

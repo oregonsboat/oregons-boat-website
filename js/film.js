@@ -76,7 +76,7 @@
       const invite = document.createElement('a');
       invite.className = 'dbp-end';
       invite.href = '/drift-boat-people?from=after-film';
-      invite.textContent = 'Hear about our next film · Join Drift Boat People →';
+      invite.textContent = 'Talk about the film with Drift Boat People →';
       screen.appendChild(invite);
       v.addEventListener('playing', () => invite.remove(), {once:true});
     }, {once:true});

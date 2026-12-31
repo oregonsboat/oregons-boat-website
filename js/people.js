@@ -4,6 +4,11 @@
   const fragment = new URLSearchParams(location.hash.slice(1));
   const action = ['confirm','unsubscribe'].find(key => fragment.has(key));
   if (action) history.replaceState(null,'',location.pathname);
+  function focusNewsletter() {
+    el('description').hidden = true;
+    el('title').focus({preventScroll:true});
+    document.getElementById('newsletter').scrollIntoView({block:'start',behavior:'instant'});
+  }
   const params = new URLSearchParams(location.search);
   const source = params.get('from') || (params.get('utm_source') === 'youtube' ? 'youtube' : 'direct');
   function showAction(action, key, consent) {
@@ -14,6 +19,7 @@
     el('message').textContent = action === 'confirm' ? consent : 'Stop all Drift Boat People emails for this address.';
     button.hidden = false;
     button.onclick = () => submit({action,key},button);
+    focusNewsletter();
   }
   async function submit(data, trigger) {
     trigger.disabled = true;
@@ -39,7 +45,7 @@
           button.focus();
         };
       }
-      el('title').focus();
+      focusNewsletter();
     } catch { el('error').textContent = 'Could not reach Oregon’s Boat. Please try again.'; }
     finally { trigger.disabled = false; }
   }
@@ -49,7 +55,7 @@
     if (action) {
       showAction(action,fragment.get(action),settings.consent);
     } else if (settings.available) {
-      el('message').textContent = 'Join free for a monthly river story, occasional film and festival news, and invitations to help fund future documentaries.';
+      el('message').textContent = '';
       el('permission').textContent = settings.consent;
       const interest = form.querySelector('input[value="support"]');
       interest.onchange = () => {
@@ -57,6 +63,7 @@
         el('giving').open = interest.checked;
       };
       form.hidden = false;
+      if (location.hash === '#newsletter') document.getElementById('newsletter').scrollIntoView({behavior:'instant'});
       form.onsubmit = event => {
         event.preventDefault();
         const f = new FormData(form);
