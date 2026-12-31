@@ -2,6 +2,14 @@
 
 Latest preview update **2026-12-31**. Earlier work on **2026-12-12**, end of session: new Cloudflare timeline and Timeline Editor (replacing Knight Lab, Flickr and the Google Sheet), Curators page and footer link, archive security fix (27 alerts down to 1). Before that, 2026-12-11: Film page redesign, self-hosted video, YouTube channel, archive footer and dependency updates. 2026-12-10: the move to Cloudflare and the new site launch. Rules and architecture are in [../CLAUDE.md](../CLAUDE.md).
 
+## Launch reminder for Randy · Drift Boat People (2026-12-31)
+
+**The page redesign is complete and ready for Randy’s launch decision.** At the next Oregon’s Boat website session, remind Randy that the work is done and share the [private preview](https://redesign.oregons-boat.pages.dev/drift-boat-people) if it is still awaiting release. Retire this reminder after launch.
+
+- The finished page is in [drift-boat-people.html](../drift-boat-people.html) on `redesign` at commit `98580ca`. Its planned public address is `https://oregonsboat.org/drift-boat-people`. The short path `/Driftboatpeople` redirects there.
+- The preview deployment succeeded. Desktop and mobile layouts were checked. A local test covered newsletter signup, confirmation and unsubscribe with a made-up address. No email was sent.
+- Randy asked to record readiness for a future launch. Publication still needs his explicit approval. Before accepting real signups, finish the email, database and signup protection steps below. Keep the preview in test mode.
+
 ## Drift Boat People and visitor activity · private preview only (2026-12-31)
 
 - **Drift Boat People** invites visitors to [Wooden Boat People on OneClick Community](https://woodenboatpeople.occ.community/#/) and features [the Blossom Bar post](https://woodenboatpeople.occ.community/#/t/ps_5ed726ce8366923e68c5f9fe). Community accounts are managed there. The Oregon’s Boat newsletter at `/drift-boat-people#newsletter` is a separate opt-in. We don’t sync subscribers with the community. There are no payments or automatic campaigns.
