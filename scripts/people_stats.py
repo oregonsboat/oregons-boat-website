@@ -1,5 +1,5 @@
 """Only aggregate data leaves D1. Never select a subscriber or donor list here."""
-from datetime import timedelta
+from datetime import date, timedelta
 from html import escape
 import tomllib
 from pathlib import Path
@@ -32,7 +32,34 @@ def read_stats(query, end):
           coalesce(sum(cents),0) AS total,coalesce(sum(recurring),0) AS recurring,coalesce(sum(film),0) AS film
         FROM received
         """, [start,finish,start])[0]
-    return rows, active, gifts
+    # Fetch one extra week for the first visible retention denominator.
+    history = query("""
+        SELECT day,label,n FROM dbp_daily WHERE kind='weekly_visitor'
+            AND label IN ('new','retained','returning') AND day>=? AND day<? ORDER BY day
+        """, [(end - timedelta(weeks=9)).isoformat(),finish])
+    return rows, active, gifts, audience_history(history, end)
+
+
+def audience_history(rows, end):
+    weeks = [dict(start=end-timedelta(weeks=i), new=0, retained=0, returning=0, days=set())
+             for i in range(9,0,-1)]
+    for row in rows:
+        day = date.fromisoformat(row['day'])
+        week = weeks[(day - weeks[0]['start']).days // 7]
+        week['days'].add(day)
+        week[row['label']] += row['n']
+    previous = None
+    for week in weeks:
+        week['days'] = len(week['days'])
+        week['returning'] += week['retained']
+        week['total'] = week['new'] + week['returning']
+        week['rate'] = None
+        # Do not compare a partial week, a gap, or an inconsistent count.
+        if (previous and previous['days'] == week['days'] == 7
+                and 0 < previous['total'] and week['retained'] <= previous['total']):
+            week['rate'] = 100 * week['retained'] / previous['total']
+        previous = week
+    return weeks[1:]
 
 
 def fetch_stats(call, token, account, end):
@@ -48,7 +75,7 @@ def fetch_stats(call, token, account, end):
 def render(stats, visits):
     if stats is None:
         return '', []
-    events, active, gifts = stats
+    events, active, gifts, _ = stats
 
     def total(kind):
         return sum(row['total'] for row in events if row['kind']==kind)

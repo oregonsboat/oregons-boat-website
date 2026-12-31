@@ -15,9 +15,9 @@ from tempfile import NamedTemporaryFile, TemporaryDirectory
 from zoneinfo import ZoneInfo
 
 if __package__:
-    from . import people_stats
+    from . import audience, people_stats
 else:
-    import people_stats
+    import audience, people_stats
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "docs" / "traffic-reports"
@@ -181,6 +181,38 @@ def change(now, before):
     return f"{(now - before) / before:+.1%}"
 
 
+def visitor_metrics(stats):
+    if stats is None:
+        return '', '', [], {}
+    events, _, _, weeks = stats
+    current, previous = weeks[-1], weeks[-2]
+    if not current['days']:
+        return '', '<p class="visitor-note">Unique visitor counts unavailable.</p>', ['Unique visitor counts unavailable.'], {}
+    counts = {(row['kind'], row['label']): row['total'] for row in events}
+    now, before = current['total'], previous['total']
+    new, returning, retained = current['new'], current['returning'], current['retained']
+    retention = 'Waiting for two full weeks'
+    if current['days'] < 7:
+        detail = f"Counts on {current['days']} of 7 days"
+    elif previous['days'] < 7:
+        detail = 'No full week to compare'
+    else:
+        detail = f"{change(now, before)} ({before:,} last week)"
+        if current['rate'] is not None:
+            retention = f"{current['rate']:.1f}% ({retained:,} of {before:,} from last week)"
+        else:
+            retention = "Check count coverage"
+    card = f'<div><span class="total">{now:,}</span><b>Unique visitors</b><small>{detail}</small></div>'
+    split = f'{new:,} new · {returning:,} returning'
+    note = (f'{retained:,} of last week’s {before:,} browsers came back. ' if current['rate'] is not None
+            else f'{split}. Weekly retention needs two full weeks. ')
+    note += 'Each browser counts once per week on the site and once per page. Gaps indicate incomplete data.'
+    band = audience.trend(weeks) + f'<p class="visitor-note">{note}</p>'
+    lines = [f'Estimated unique visitors (browsers) {now:,} · {detail}', split, f'Weekly retention {retention}']
+    by_page = {p: (counts.get(('viewer_new', p), 0), counts.get(('viewer_returning', p), 0)) for p in PAGES}
+    return card, band, lines, by_page
+
+
 def summarize(end, current, previous, stats=None, warning=""):
     views, visits = map(sum, zip(*current.values()))
     old_views, old_visits = map(sum, zip(*previous.values()))
@@ -188,6 +220,7 @@ def summarize(end, current, previous, stats=None, warning=""):
     old_depth = f"{old_views / old_visits:.2f}" if old_visits else "N/A"
     watch = watch_note(current, previous)
     extra, lines = people_stats.render(stats,visits)
+    visitor_card, visitor_note, visitor_summary, by_page = visitor_metrics(stats)
     if stats is not None:
         watch = "Compare the full film starts with halfway views and finishes below. Keep trailer and chapter starts separate."
     elif warning:
@@ -202,6 +235,11 @@ def summarize(end, current, previous, stats=None, warning=""):
         page = PAGES[biggest].removeprefix("The ")
         highlight = f"The {page} page {direction} {abs(delta):,} {unit}, the biggest change this week."
     metrics = {
+        "visitor_card": visitor_card, "visitor_note": visitor_note,
+        "audience_footer": ('<p>New viewers are browsers first seen on the site this week. Returning viewers visited in an earlier week. '
+                            'Retention measures the share of last week’s browsers that came back this week. Different devices, privacy settings '
+                            'and clearing browser storage can affect these estimates.</p>' if by_page else ''),
+        "audience_headers": '<th>New<br>viewers</th><th>Returning<br>viewers</th>' if by_page else '',
         "activity": extra, "date_range": period(end, "%B"), "depth": depth, "old_depth": old_depth, "watch": watch,
         "period": period(end), "prior": period(end - WEEK), "highlight": highlight,
         "views": f"{views:,}", "old_views": f"{old_views:,}", "views_change": change(views, old_views),
@@ -210,6 +248,7 @@ def summarize(end, current, previous, stats=None, warning=""):
     summary = [
         f"Oregon’s Boat · {period(end)} compared with {period(end - WEEK)} · Pacific time",
         "",
+        *visitor_summary,
         f"Estimated visits {visits:,} vs {old_visits:,} ({change(visits, old_visits)})",
         f"Estimated page views {views:,} vs {old_views:,} ({change(views, old_views)})",
         f"Views per visit {depth} vs {old_depth} last week",
@@ -222,9 +261,14 @@ def summarize(end, current, previous, stats=None, warning=""):
         old = previous[path][0]
         diff = change(count, old)
         summary.append(f"{PAGES[path]} · {count:,} views vs {old:,} ({diff}) · {entries:,} visits")
+        cells = ''
+        if by_page:
+            new, returning = by_page[path]
+            summary[-1] += f" · {new:,} new viewers · {returning:,} returning viewers"
+            cells = f'<td>{new:,}</td><td>{returning:,}</td>'
         rows.append(
             f'<tr><th scope="row">{PAGES[path]}<span class="bar" style="width:{count/peak:.2%}"></span></th>'
-            f'<td><b>{count:,}</b></td><td>{old:,}</td><td>{diff}</td><td>{entries:,}</td></tr>'
+            f'<td><b>{count:,}</b></td><td>{old:,}</td><td>{diff}</td><td>{entries:,}</td>{cells}</tr>'
         )
     summary.extend(["", "What to watch", watch] + lines)
     template = Template(Path(__file__).with_name("weekly_traffic.html").read_text(encoding="utf-8"))

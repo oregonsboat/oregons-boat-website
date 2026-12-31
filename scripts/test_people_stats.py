@@ -1,7 +1,7 @@
 """Offline checks for the private Monday report. No access to Cloudflare or Mail."""
 import sqlite3
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -24,6 +24,39 @@ class PeopleReport(unittest.TestCase):
     def test_empty(self):
         self.assertIsNone(stats.read_stats(self.query,self.end))
         self.assertEqual(stats.render(None,0),('',[]))
+        counts = {page:(10,5) for page in report.PAGES}
+        _, html = report.summarize(self.end,counts,counts)
+        self.assertNotIn('Audience trend',html)
+        self.assertNotIn('Unique visitors',html)
+
+    def test_retention(self):
+        # Last week 100 browsers. This week 70 new, 30 retained and 5 longer-term returns.
+        rows = [((self.end-timedelta(days=i)).isoformat(),'weekly_visitor','new',10)
+                for i in range(1,15)]
+        rows.extend([('2026-12-23','weekly_visitor','returning',30),
+                     ('2026-12-28','weekly_visitor','retained',30),
+                     ('2026-12-29','weekly_visitor','returning',5),
+                     ('2026-12-30','viewer_new','/film',13),
+                     ('2026-12-30','viewer_returning','/film',7),
+                     ('2027-01-04','weekly_visitor','new',999)])
+        self.db.executemany('INSERT INTO dbp_daily VALUES(?,?,?,?)',rows)
+        figures = stats.read_stats(self.query,self.end)
+        current = figures[3][-1]
+        self.assertEqual((current['new'],current['returning'],current['total'],current['rate']),
+                         (70,35,105,30))
+        self.assertIsNone(figures[3][-2]['rate'])
+        counts = {page:(40,25) for page in report.PAGES}
+        text, html = report.summarize(self.end,counts,counts,figures)
+        self.assertIn('Weekly retention 30.0% (30 of 100 from last week)', text)
+        self.assertIn('13 new viewers · 7 returning viewers',text)
+        self.assertIn('<td>13</td><td>7</td>',html)
+        self.assertIn('Audience trend',html)
+        self.assertIn('Up 5',html)
+        self.assertIn('1/3',html)
+        self.db.execute("DELETE FROM dbp_daily WHERE day='2026-12-21'")
+        figures = stats.read_stats(self.query,self.end)
+        self.assertIsNone(figures[3][-1]['rate'])
+        self.assertNotIn('stroke-width="2.6"',report.visitor_metrics(figures)[1])
 
     def test_branded_mail_once(self):
         with TemporaryDirectory() as tmp, patch.object(report.subprocess, 'run') as mail:
