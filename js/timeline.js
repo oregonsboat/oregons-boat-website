@@ -63,6 +63,24 @@
       if (msg) msg.hidden = false;
     });
 
+  // Count a story after two seconds in view, once per page load.
+  const viewed = new Set();
+  const timers = new Map();
+  function watch(id, visible) {
+    clearTimeout(timers.get(id));
+    timers.delete(id);
+    if (!visible || viewed.has(id)) return;
+    timers.set(id, setTimeout(() => {
+      if (document.hidden || viewed.has(id)) return;
+      if (!viewed.size) window.boatActivity?.('timeline_engaged');
+      viewed.add(id);
+      window.boatActivity?.('entry', id);
+    }, 2000));
+  }
+  const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    for (const e of entries) watch(e.target.dataset.story || e.target.id, e.isIntersecting);
+  }, {rootMargin:'-25% 0px -25% 0px'});
+
   /* ---------- Phone list ---------- */
   function buildList() {
     let html = '<li class="tl-li tl-li--title">' + mediaHTML(title.media, title.headline, false) +
@@ -74,6 +92,7 @@
         '<div class="tl-body">' + paras(e.text) + '</div></li>';
     });
     list.innerHTML = html;
+    if (observer) list.querySelectorAll('li[id]').forEach(el => observer.observe(el));
   }
 
   /* ---------- Desktop story card + year ruler ---------- */
@@ -252,9 +271,17 @@
     if (!built || i < 0 || i > events.length) return;
     idx = i;
     const old = stage.querySelector('.tl-slide');
-    if (old) old.remove();
+    if (old) {
+      if (observer) observer.unobserve(old);
+      watch(old.dataset.story, false);
+      old.remove();
+    }
     stage.insertAdjacentHTML('beforeend', slideHTML(i));
     const slide = stage.lastElementChild;
+    if (i && observer) {
+      slide.dataset.story = events[i-1].id;
+      observer.observe(slide);
+    }
     if (opts.instant || REDUCED.matches) slide.classList.add('is-in');
     else requestAnimationFrame(() => requestAnimationFrame(() => slide.classList.add('is-in')));
     wrap.classList.toggle('is-title', i === 0);

@@ -58,7 +58,7 @@
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(payload)
     }).then(function (r) { return r.json(); }).then(function (res) {
-      if (res && res.success) { form.reset(); show(done); } else { show(fail); }
+      if (res && res.success) { form.reset(); show(done); window.boatActivity?.('story_sent'); } else { show(fail); }
     }).catch(function () { show(fail); }).then(function () { btn.disabled = false; btn.textContent = 'Send'; });
   });
 
