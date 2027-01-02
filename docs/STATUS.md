@@ -1,13 +1,26 @@
 # Oregon's Boat: project status and handoff
 
-Last updated: **2026-12-12**, end of session: new Cloudflare timeline and Timeline Editor (replacing Knight Lab, Flickr and the Google Sheet), Curators page and footer link, archive security fix (27 alerts down to 1). Before that, 2026-12-11: Film page redesign, self-hosted video, YouTube channel, archive footer and dependency updates. 2026-12-10: the move to Cloudflare and the new site launch. Rules and architecture are in [../CLAUDE.md](../CLAUDE.md).
+Last updated **2027-01-02**. Read [CLAUDE.md](../CLAUDE.md) for the session workflow and publishing rules.
+
+## Mobile homepage Version 3 — live and verified
+
+Randy approved the preview and authorized publication. [Commit 15172f5](https://github.com/oregonsboat/oregons-boat-website/commit/15172f5581c0dce686b3ccf1bb24571bd13dad6c) reached `main` and Cloudflare Pages served it at [oregonsboat.org](https://oregonsboat.org/). No further release step is pending.
+
+- **Design decision.** Keep the historic photo, the compact menu and three equally prominent gold links on screens up to 860px wide. Watch the Film, Explore the Archive and Discover the Timeline should all be visible on the first phone screen, with Share Your History below. Preserve the original desktop design above 860px.
+- **Files.** `index.html` and `css/home.css` (loaded as `?v=3`). Only the homepage changed. The archive link still opens the public preview.
+- **Checks.** Tested seven mobile and tablet sizes locally. Desktop comparisons matched the original at 861, 1366 and 1600px. On the live site, verified the menu and four links were visible as intended at 390 × 844 and confirmed a pixel match against the original desktop at 1366 × 900.
+- **Next session.** This release came from a cloud workspace. The MacBook checkout and the `redesign` preview branch were not updated here. Check both against the latest `origin/main` before resuming work. Preserve local edits and include this release and the subsequent handoff before previewing new changes.
+
+## Earlier releases
+
+**2026-12-12** — new Cloudflare timeline and Timeline Editor (replacing Knight Lab, Flickr and the Google Sheet), Curators page and footer link, archive security fix (27 alerts down to 1). Before that, 2026-12-11: Film page redesign, self-hosted video, YouTube channel, archive footer and dependency updates. 2026-12-10: the move to Cloudflare and the new site launch. Rules and architecture are in [../CLAUDE.md](../CLAUDE.md).
 
 ## Where things stand
 
 Everything below is **live** and verified, unless it's marked otherwise.
 
 - **oregonsboat.org:** the new research-style site, hosted on Cloudflare Pages:
-  - homepage
+  - homepage with mobile Version 3 and the original desktop side menu
   - The Film page, with the awards section
   - festival page (April 24, 2027)
   - Timeline (our own, data in Cloudflare D1, photos in R2; see "Timeline rebuild")

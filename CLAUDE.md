@@ -4,7 +4,11 @@ Static HTML/CSS/JS site for **Oregon's Boat**, a 501(c)(3) nonprofit (EIN 92-248
 
 The owner (Randy Dersham) is not technical and does not use a terminal. Explain things in plain words, give click-by-click steps for any dashboard work, and never ask them to run commands.
 
-Current state, open items and history: [docs/STATUS.md](docs/STATUS.md). Read it before starting work.
+## Session start and wrap-up
+
+1. Start every session by reading this file and [docs/STATUS.md](docs/STATUS.md). Check the working tree and branch, fetch the latest `origin/main`, then read both files from that revision if the local copy differs. Preserve uncommitted work and local commits. Reconcile differences before editing or previewing.
+2. At wrap-up, update [docs/STATUS.md](docs/STATUS.md) with the date, decisions, changed files, release commit when available, verification, and outstanding work. Distinguish local, preview and live changes. Update this file when the workflow or architecture changes.
+3. Save the handoff alongside the work in GitHub on the authorized branch. Confirm what reached GitHub and flag any local-only changes. The publication rule below also applies to documentation pushes to `main`.
 
 ## The two most important rules
 
@@ -48,7 +52,7 @@ Cloudflare security (oregonsboat.org): AI training crawlers blocked (GPTBot, Cla
 
 | File | Page |
 |---|---|
-| `index.html` + `css/home.css` | Homepage: research-style layout with a mahogany side panel menu (The Film, Events, Research Archive, Timeline, People) |
+| `index.html` + `css/home.css` | Homepage. Up to 860px, Version 3 uses a compact menu and three gold links. Above 860px, keep the original mahogany side panel and desktop hero. |
 | `film.html` | The 2024 award-winning documentary, five acts, and the **Awards & Festival Selections** section (`#awards`) |
 | `boatshow.html` | McKenzie River Wooden Boat Festival: held the **fourth Saturday in April** (next: Saturday, April 24, 2027, Eagle Rock Lodge, Vida) |
 | `timeline.html` + `css/timeline.css` + `js/timeline.js` | Our own interactive timeline (replaced Knight Lab). Reads `/api/timeline`; `data/timeline.json` is only a backup copy |
